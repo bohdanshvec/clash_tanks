@@ -5,6 +5,14 @@ abilities = {
   headquarters_defender: Ability.find_by!(code: "headquarters_defender")
 }
 
+# Удаляем прежнее назначение «Защитника штаба» у M4A3E8.
+# Остальные способности карты не затрагиваются.
+m4a3e8 = Card.find_by!(code: "usa_m4a3e8")
+CardAbility.where(
+  card: m4a3e8,
+  ability: abilities[:headquarters_defender]
+).destroy_all
+
 card_abilities = [
   { card_code: "germany_postril", ability: abilities[:damage_technique], parameters: { damage: 4 } },
   { card_code: "germany_shifruvanny", ability: abilities[:draw_cards], parameters: { count: 2 } },
