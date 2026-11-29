@@ -1,3 +1,4 @@
+
 abilities = {
   damage_technique: Ability.find_by!(code: "damage_technique"),
   draw_cards: Ability.find_by!(code: "draw_cards"),
@@ -12,7 +13,7 @@ card_abilities = [
   { card_code: "ussr_zalp_katyushi", ability: abilities[:damage_technique], parameters: { damage: 3 } },
   { card_code: "ussr_popovnena", ability: abilities[:draw_cards], parameters: { count: 1 } },
   { card_code: "germany_pz_iv_ausf", ability: abilities[:headquarters_defender], parameters: {} },
-  { card_code: "usa_m4a3e8", ability: abilities[:headquarters_defender], parameters: {} },
+  { card_code: "usa_m4a3e2", ability: abilities[:headquarters_defender], parameters: {} },
   { card_code: "ussr_t_34", ability: abilities[:headquarters_defender], parameters: {} }
 ]
 
