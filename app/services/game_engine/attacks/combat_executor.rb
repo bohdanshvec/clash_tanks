@@ -97,10 +97,14 @@ module GameEngine
 
         hp_before = target["hp"]
 
-        apply_shot_damage(
+        actual_damage = apply_shot_damage(
           target,
           damage,
-          target_position
+          target_position,
+          source: {
+            type: counterattack ? "counterattack" : "shot",
+            attacker: source_data
+          }
         )
 
         @events << {
@@ -110,7 +114,7 @@ module GameEngine
             attacker: source_data
           },
           target: target_data,
-          damage: hp_before - target["hp"],
+          damage: actual_damage,
           hp_before: hp_before,
           hp_after: target["hp"]
         }
@@ -135,20 +139,30 @@ module GameEngine
         end
       end
 
-      def apply_shot_damage(target, damage, target_position)
+      def apply_shot_damage(target, damage, target_position, source:)
         if target["type"] == "headquarters"
+          hp_before = target["hp"]
+
           HeadquartersCombat.apply_damage(
             state: @state,
             headquarters: target,
             damage: damage,
             events: @events
           )
-        else
-          target["hp"] -= damage
-          target["hp"] = 0 if target["hp"] < 0
 
-          destroy_technique(target, target_position) if target["hp"] <= 0
+          return hp_before - target["hp"]
         end
+
+        result = GameEngine::Damage::TechniqueDamage.call(
+          state: @state,
+          target: target,
+          target_position: target_position,
+          damage: damage,
+          events: @events,
+          source: source
+        )
+
+        result[:damage]
       end
 
       def counterattack
@@ -174,13 +188,6 @@ module GameEngine
           @attacker_position,
           counterattack: true
         )
-      end
-
-      def destroy_technique(technique, position)
-        player = @state["players"][technique["player_id"].to_s]
-        player["graveyard"] << technique.deep_dup
-
-        @state["field"][position[0]][position[1]] = nil
       end
 
       def object_at(position)

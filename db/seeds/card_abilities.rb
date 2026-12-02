@@ -2,7 +2,8 @@
 abilities = {
   damage_technique: Ability.find_by!(code: "damage_technique"),
   draw_cards: Ability.find_by!(code: "draw_cards"),
-  headquarters_defender: Ability.find_by!(code: "headquarters_defender")
+  headquarters_defender: Ability.find_by!(code: "headquarters_defender"),
+  technique_defender: Ability.find_by!(code: "technique_defender")
 }
 
 # Удаляем прежнее назначение «Защитника штаба» у M4A3E8.
@@ -22,7 +23,10 @@ card_abilities = [
   { card_code: "ussr_popovnena", ability: abilities[:draw_cards], parameters: { count: 1 } },
   { card_code: "germany_pz_iv_ausf", ability: abilities[:headquarters_defender], parameters: {} },
   { card_code: "usa_m4a3e2", ability: abilities[:headquarters_defender], parameters: {} },
-  { card_code: "ussr_t_34", ability: abilities[:headquarters_defender], parameters: {} }
+  { card_code: "ussr_t_34", ability: abilities[:headquarters_defender], parameters: {} },
+  { card_code: "germany_pz_i", ability: abilities[:technique_defender], parameters: {} },
+  { card_code: "usa_t_1", ability: abilities[:technique_defender], parameters: {} },
+  { card_code: "ussr_t_26", ability: abilities[:technique_defender], parameters: {} }
 ]
 
 card_abilities.each do |attributes|

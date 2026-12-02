@@ -11,6 +11,14 @@
   has_ability =
     card.card_type == "technique" && card.card_abilities.any?
 
+  ability_icon =
+    card.card_abilities.filter_map do |card_ability|
+      ability_icon_path(
+        code: card_ability.ability.code,
+        display: "card"
+      )
+    end.first
+
   platoon_variant =
     if card.card_type == "platoon"
       card.platoon&.firepower.to_i.positive? ? "attack" : "defense"
@@ -88,10 +96,12 @@
 
     <% if has_ability %>
 
-      <%= image_tag "icons/shield.webp",
-        class: "catalog-card__shield",
-        alt: "",
-        draggable: false %>
+      <% if ability_icon %>
+        <%= image_tag ability_icon,
+          class: "catalog-card__shield",
+          alt: "",
+          draggable: false %>
+      <% end %>
 
     <% end %>
 

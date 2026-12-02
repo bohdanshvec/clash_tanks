@@ -158,44 +158,14 @@ module GameEngine
       private
 
       def headquarters_defenders(headquarters)
-        headquarters_position = headquarters_position(headquarters)
-        return [] unless headquarters_position
+        position = headquarters_position(headquarters)
+        return [] unless position
 
-        headquarters_row, headquarters_column = headquarters_position
-
-        defenders = []
-
-        @state["field"].each_with_index do |row, row_index|
-          row.each_with_index do |object, column_index|
-            next unless object
-            next unless object["type"] == "technique"
-            next unless object["player_id"].to_s == headquarters["player_id"].to_s
-            next unless has_headquarters_defender_ability?(object)
-
-            row_distance = (row_index - headquarters_row).abs
-            column_distance = (column_index - headquarters_column).abs
-
-            # Защищают только три соседние клетки штаба.
-            next unless row_distance <= 1 && column_distance <= 1
-            next if row_distance.zero? && column_distance.zero?
-
-            defenders << {
-              technique: object,
-              row: row_index,
-              column: column_index,
-              distance: row_distance + column_distance
-            }
-          end
-        end
-
-        defenders.sort_by do |defender|
-          [
-            -defender[:technique]["hp"].to_i,
-            defender[:distance],
-            defender[:row],
-            defender[:column]
-          ]
-        end
+        GameEngine::Abilities::Techniques::ProtectionResolver.call(
+          state: @state,
+          target: headquarters,
+          target_position: position
+        )
       end
 
       def headquarters_position(headquarters)
@@ -208,12 +178,6 @@ module GameEngine
         end
 
         nil
-      end
-
-      def has_headquarters_defender_ability?(technique)
-        Array(technique["abilities"]).any? do |ability|
-          ability["code"] == GameEngine::Abilities::Techniques::HeadquartersDefender::CODE
-        end
       end
 
       def headquarters_total_firepower(headquarters)

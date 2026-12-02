@@ -7,12 +7,12 @@ class SeedsTest < ActiveSupport::TestCase
 
   test "creates base game content" do
     assert_equal 3, Nation.count
-    assert_equal 3, Ability.count
+    assert_equal 4, Ability.count
     assert_equal 45, Card.count
     assert_equal 30, Technique.count
     assert_equal 6, Platoon.count
     assert_equal 3, Headquarters.count
-    assert_equal 9, CardAbility.count
+    assert_equal 12, CardAbility.count
   end
 
   test "creates all nations" do
@@ -20,8 +20,15 @@ class SeedsTest < ActiveSupport::TestCase
   end
 
   test "creates all abilities" do
-    assert_equal %w[damage_technique draw_cards headquarters_defender],
-             Ability.order(:code).pluck(:code)
+    assert_equal(
+      %w[
+        damage_technique
+        draw_cards
+        headquarters_defender
+        technique_defender
+      ],
+      Ability.order(:code).pluck(:code)
+    )
   end
 
   test "creates three headquarters" do
@@ -29,7 +36,7 @@ class SeedsTest < ActiveSupport::TestCase
     assert_equal 3, Headquarters.count
   end
 
-  test "creates eighteen techniques" do
+  test "creates thirty techniques" do
     assert_equal 30, Card.where(card_type: "technique").count
     assert_equal 30, Technique.count
   end
@@ -44,7 +51,7 @@ class SeedsTest < ActiveSupport::TestCase
   end
 
   test "creates six card abilities" do
-    assert_equal 9, CardAbility.count
+    assert_equal 12, CardAbility.count
   end
 
   test "creates thirty techniques" do
@@ -63,12 +70,12 @@ class SeedsTest < ActiveSupport::TestCase
     end
 
     assert_equal 3, Nation.count
-    assert_equal 3, Ability.count
+    assert_equal 4, Ability.count
     assert_equal 45, Card.count
     assert_equal 30, Technique.count
     assert_equal 6, Platoon.count
     assert_equal 3, Headquarters.count
-    assert_equal 9, CardAbility.count
+    assert_equal 12, CardAbility.count
   end
 
   test "creates permanent AI player and three complete AI decks" do
@@ -91,6 +98,17 @@ class SeedsTest < ActiveSupport::TestCase
       } do
         load Rails.root.join("db/seeds.rb")
       end
+    end
+  end
+
+  test "assigns technique defender to three light tanks" do
+    %w[germany_pz_i usa_t_1 ussr_t_26].each do |code|
+      card = Card.find_by!(code: code)
+
+      assert_equal(
+        ["technique_defender"],
+        card.card_abilities.joins(:ability).pluck("abilities.code")
+      )
     end
   end
 end

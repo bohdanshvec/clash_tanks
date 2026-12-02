@@ -28,10 +28,6 @@ module GameEngine
           requested_damage = @ability["damage"].to_i
           hp_before = target["hp"]
 
-          target["hp"] = [hp_before - requested_damage, 0].max
-          hp_after = target["hp"]
-          actual_damage = hp_before - hp_after
-
           target_data = object_data(target, [row, column])
 
           source = {
@@ -39,20 +35,30 @@ module GameEngine
             code: CODE
           }
 
-          events = [
-            {
-              type: "damage_applied",
-              source: source,
-              target: target_data,
-              damage: actual_damage,
-              hp_before: hp_before,
-              hp_after: hp_after
-            }
-          ]
+          events = []
+
+          damage_result = GameEngine::Damage::TechniqueDamage.call(
+            state: new_state,
+            target: target,
+            target_position: [row, column],
+            damage: requested_damage,
+            events: events,
+            source: source
+          )
+
+          hp_after = damage_result[:hp_after]
+          actual_damage = damage_result[:damage]
+
+          events << {
+            type: "damage_applied",
+            source: source,
+            target: target_data,
+            damage: actual_damage,
+            hp_before: hp_before,
+            hp_after: hp_after
+          }
 
           if hp_after.zero?
-            destroy_technique(new_state, target, row, column)
-
             events << {
               type: "technique_destroyed",
               source: source,
@@ -116,14 +122,6 @@ module GameEngine
             name: object["name"],
             position: position.dup
           }
-        end
-
-        def destroy_technique(state, technique, row, column)
-          state["players"][
-            technique["player_id"].to_s
-          ]["graveyard"] << technique
-
-          state["field"][row][column] = nil
         end
 
         def failure(error)

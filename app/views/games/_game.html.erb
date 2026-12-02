@@ -454,8 +454,15 @@
                         technique_card =
                           cards_by_id[cell["card_id"].to_i]
 
-                        technique_has_ability =
-                          technique_card&.card_abilities&.any?
+                        technique_ability_icon =
+                          technique_card&.card_abilities&.filter_map do |card_ability|
+                            ability_icon_path(
+                              code: card_ability.ability.code,
+                              display: "field"
+                            )
+                          end&.first
+
+                        technique_has_ability = technique_ability_icon.present?
 
                         technique_type = cell["technique_type"].to_s
 
@@ -551,7 +558,7 @@
                           <% if technique_has_ability %>
 
                             <%= image_tag(
-                              "icons/shield_in_circle.webp",
+                              technique_ability_icon,
                               class: "technique-field__shield",
                               alt: "",
                               draggable: false
