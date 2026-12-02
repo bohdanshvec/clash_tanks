@@ -1969,6 +1969,7 @@ class GameEngine::Actions::AttackTest < ActiveSupport::TestCase
 
     assert_equal(
       %w[
+        technique_attacked
         shot_fired
         technique_damaged
         technique_destroyed

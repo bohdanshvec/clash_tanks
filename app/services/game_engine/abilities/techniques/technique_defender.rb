@@ -8,7 +8,7 @@ module GameEngine
         PROTECTION_RANGE = 1
 
         DESCRIPTION =
-          "Приймає на себе шкоду, яку отримує дружня техніка в сусідній клітині."
+          "Приймає урон дружньої техніки поруч."
 
         def self.description(_parameters = {})
           DESCRIPTION

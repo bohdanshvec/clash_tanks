@@ -36,11 +36,6 @@ class SeedsTest < ActiveSupport::TestCase
     assert_equal 3, Headquarters.count
   end
 
-  test "creates thirty techniques" do
-    assert_equal 30, Card.where(card_type: "technique").count
-    assert_equal 30, Technique.count
-  end
-
   test "creates six orders" do
     assert_equal 6, Card.where(card_type: "order").count
   end

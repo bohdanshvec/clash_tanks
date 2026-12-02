@@ -730,6 +730,23 @@
 .catalog-card--technique .catalog-card__description {
   top: 62%;
   height: 29%;
+
+  font-size: clamp(10px, 1vw, 13px);
+  line-height: 1.15;
+}
+
+.catalog-card--technique .catalog-card__description p {
+  display: -webkit-box;
+  width: 100%;
+  margin: 0;
+
+  overflow: hidden;
+
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+
+  text-align: center;
 }
 
 /* Описание способности техники в руке */
@@ -743,14 +760,20 @@
 
   padding: 0;
 
-  font-size: clamp(6px, 0.45vw, 7px);
+  font-size: clamp(5.5px, 0.4vw, 6.5px);
   line-height: 1.05;
 
   overflow: hidden;
 }
 
 .catalog-card--hand.catalog-card--technique .catalog-card__description p {
-  display: block;
+  display: -webkit-box;
+
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+
+  overflow: hidden;
   width: 100%;
   margin: 0;
 

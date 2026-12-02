@@ -32,7 +32,10 @@ module ApplicationHelper
       GameEngine::Abilities::Orders::DrawCards,
 
     GameEngine::Abilities::Techniques::HeadquartersDefender::CODE =>
-      GameEngine::Abilities::Techniques::HeadquartersDefender
+      GameEngine::Abilities::Techniques::HeadquartersDefender,
+
+    GameEngine::Abilities::Techniques::TechniqueDefender::CODE =>
+      GameEngine::Abilities::Techniques::TechniqueDefender
   }.freeze
 
   def card_image_path(nation:, display:, type:, code:)

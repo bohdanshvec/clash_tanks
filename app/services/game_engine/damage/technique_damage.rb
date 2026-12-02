@@ -46,7 +46,7 @@ module GameEngine
 
         remaining_damage = @damage
 
-        defender = ProtectionResolver.call(
+        defender = GameEngine::Abilities::Techniques::ProtectionResolver.call(
           state: @state,
           target: @target,
           target_position: @target_position
