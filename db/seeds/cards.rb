@@ -47,6 +47,7 @@ movement = {
 # code, nation, name, type, weight, price, hp, firepower, fuel
 technique_rows = [
   ["germany_pz_ii", :germany, "Pz.II", "light_tank", 1, 1, 1, 1, 0],
+  ["germany_pz_i", :germany, "Pz.I", "light_tank", 4, 3, 2, 1, 0],
   ["germany_sd_222", :germany, "Sd.222", "light_tank", 2, 2, 1, 2, 0],
   ["germany_pz_iii_ausf", :germany, "Pz.III Ausf", "medium_tank", 3, 3, 3, 2, 0],
   ["germany_pz_iv_ausf", :germany, "Pz.IV Ausf", "medium_tank", 4, 4, 4, 1, 1],
@@ -57,6 +58,7 @@ technique_rows = [
   ["germany_sturmpanzer_iv", :germany, "Sturmpanzer IV", "artillery", 8, 6, 2, 2, 1],
 
   ["usa_m3_stuart", :usa, "M3 Stuart", "light_tank", 1, 2, 1, 1, 0],
+  ["usa_t_1", :usa, "Т-1", "light_tank", 4, 4, 2, 1, 0],
   ["usa_m8_greyhound", :usa, "M8 Greyhound", "light_tank", 2, 3, 2, 1, 1],
   ["usa_m3_lee_grant", :usa, "M3 Lee/Grant", "medium_tank", 3, 4, 3, 1, 1],
   ["usa_m4_sherman", :usa, "M4 Sherman", "medium_tank", 4, 5, 4, 2, 1],
@@ -67,6 +69,7 @@ technique_rows = [
   ["usa_m8_hmc_scott", :usa, "M8 HMC Scott", "artillery", 8, 8, 3, 1, 1],
 
   ["ussr_bt_7", :ussr, "БТ-7", "light_tank", 1, 1, 1, 1, 0],
+  ["ussr_t_26", :ussr, "Т-26", "light_tank", 4, 3, 2, 1, 0],
   ["ussr_t_60", :ussr, "Т-60", "light_tank", 2, 3, 2, 1, 1],
   ["ussr_t_34", :ussr, "Т-34", "medium_tank", 3, 4, 3, 1, 0],
   ["ussr_t_34_76", :ussr, "Т-34-76", "medium_tank", 4, 5, 4, 2, 1],
