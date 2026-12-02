@@ -169,6 +169,47 @@ class GameEngine::Abilities::Orders::DamageTechniqueTest < ActiveSupport::TestCa
     assert_equal "Invalid target", result.error
   end
 
+  test "technique defender absorbs damage from damage technique order" do
+    @state["field"][0][1] = {
+      "type" => "technique",
+      "card_id" => 100,
+      "player_id" => 57,
+      "name" => "Defender",
+      "hp" => 2,
+      "abilities" => [
+        { "code" => "technique_defender" }
+      ]
+    }
+
+    result = execute_ability
+
+    assert result.success?, result.error
+
+    # Защитник принимает 2 урона и уничтожается.
+    assert_nil result.state["field"][0][1]
+
+    # Оставшийся 1 урон получает исходная цель.
+    assert_equal 9, result.state["field"][1][2]["hp"]
+
+    graveyard = result.state["players"]["57"]["graveyard"]
+
+    assert_equal 1, graveyard.size
+    assert_equal 100, graveyard.first["card_id"]
+    assert_equal 0, graveyard.first["hp"]
+
+    assert_equal(
+      %w[technique_damaged technique_destroyed damage_applied],
+      result.events.map { |event| event[:type] }
+    )
+
+    damage_event = result.events.last
+
+    assert_equal 1, damage_event[:damage]
+    assert_equal 10, damage_event[:hp_before]
+    assert_equal 9, damage_event[:hp_after]
+    assert_equal [1, 2], damage_event.dig(:target, :position)
+  end
+
   private
 
   def execute_ability

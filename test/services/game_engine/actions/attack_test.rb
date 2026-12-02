@@ -1925,4 +1925,67 @@ class GameEngine::Actions::AttackTest < ActiveSupport::TestCase
 		# PT-SAU has used its counterattack.
 		assert result.state["field"][1][2]["has_counterattacked"]
 	end
+
+  test "technique defender absorbs incoming attack damage" do
+    @state["field"][0][3] = {
+      "type" => "technique",
+      "card_id" => 100,
+      "player_id" => OPPONENT_ID,
+      "name" => "Defender",
+      "hp" => 2,
+      "abilities" => [
+        { "code" => "technique_defender" }
+      ]
+    }
+
+    action = GameEngine::Action.new(
+      player_id: PLAYER_ID,
+      type: "attack",
+      payload: {
+        attacker: [1, 1],
+        target: [1, 2]
+      }
+    )
+
+    result = GameEngine::Actions::Attack.new(@state, action).call
+
+    assert result.success?, result.error
+
+    # Защитник принимает 2 урона и уничтожается.
+    assert_nil result.state["field"][0][3]
+
+    # Остальные 2 урона получает атакованная техника.
+    assert_equal 8, result.state["field"][1][2]["hp"]
+
+    # Цель выжила и контратаковала.
+    assert_equal 7, result.state["field"][1][1]["hp"]
+    assert result.state["field"][1][2]["has_counterattacked"]
+
+    graveyard = result.state["players"][OPPONENT_ID.to_s]["graveyard"]
+
+    assert_equal 1, graveyard.size
+    assert_equal 100, graveyard.first["card_id"]
+    assert_equal 0, graveyard.first["hp"]
+
+    assert_equal(
+      %w[
+        shot_fired
+        technique_damaged
+        technique_destroyed
+        damage_applied
+        counterattack_fired
+        damage_applied
+      ],
+      result.events.map { |event| event[:type] }
+    )
+
+    attack_damage = result.events.find do |event|
+      event[:type] == "damage_applied" &&
+        event.dig(:source, :type) == "shot"
+    end
+
+    assert_equal 2, attack_damage[:damage]
+    assert_equal 10, attack_damage[:hp_before]
+    assert_equal 8, attack_damage[:hp_after]
+  end
 end

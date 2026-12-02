@@ -189,4 +189,25 @@ class GameEngine::Attacks::HeadquartersCombatTest < ActiveSupport::TestCase
     assert_equal 10, @state["players"][OPPONENT_ID.to_s]["platoons"][0]["hp"]
     assert_equal 20, @headquarters["hp"]
   end
+
+  test "technique defender does not protect headquarters" do
+    @state["field"][0][3] = {
+      "type" => "technique",
+      "card_id" => 300,
+      "player_id" => OPPONENT_ID,
+      "name" => "Technique Defender",
+      "hp" => 10,
+      "abilities" => [
+        { "code" => "technique_defender" }
+      ]
+    }
+
+    result = apply_damage(4)
+
+    assert_equal 0, result[:technique_absorbed]
+    assert_equal 4, result[:headquarters_damage]
+
+    assert_equal 10, @state["field"][0][3]["hp"]
+    assert_equal 16, @headquarters["hp"]
+  end
 end
