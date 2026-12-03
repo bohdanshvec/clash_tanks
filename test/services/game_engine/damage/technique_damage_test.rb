@@ -198,6 +198,120 @@ class GameEngine::Damage::TechniqueDamageTest < ActiveSupport::TestCase
     )
   end
 
+  test "cascades damage through multiple defenders in priority order" do
+    add_technique(
+      position: [0, 1],
+      player_id: OPPONENT_ID,
+      hp: 3,
+      card_id: 101,
+      abilities: [technique_defender_ability]
+    )
+
+    add_technique(
+      position: [0, 2],
+      player_id: OPPONENT_ID,
+      hp: 5,
+      card_id: 102,
+      abilities: [technique_defender_ability]
+    )
+
+    add_technique(
+      position: [0, 3],
+      player_id: OPPONENT_ID,
+      hp: 4,
+      card_id: 103,
+      abilities: [technique_defender_ability]
+    )
+
+    events = []
+    result, = apply_damage(10, events: events)
+
+    # Защитники принимают урон по приоритету HP:
+    # 5 HP -> 4 HP -> 3 HP.
+
+    assert_nil @state["field"][0][2]
+    assert_nil @state["field"][0][3]
+
+    assert_equal 2, @state["field"][0][1]["hp"]
+
+    # Первоначальная цель не получает урон.
+    assert_equal 10, @state["field"][1][2]["hp"]
+
+    assert_equal 0, result[:damage]
+    assert_equal 10, result[:hp_before]
+    assert_equal 10, result[:hp_after]
+
+    graveyard = @state["players"][OPPONENT_ID.to_s]["graveyard"]
+
+    assert_equal [102, 103], graveyard.map { |card| card["card_id"] }
+
+    assert_equal(
+      %w[
+        technique_damaged
+        technique_destroyed
+        technique_damaged
+        technique_destroyed
+        technique_damaged
+      ],
+      events.map { |event| event[:type] }
+    )
+
+    assert_equal [5, 4, 1], events.select {
+      |event| event[:type] == "technique_damaged"
+    }.map { |event| event[:damage] }
+  end
+
+  test "remaining damage reaches target after all defenders are destroyed" do
+    add_technique(
+      position: [0, 1],
+      player_id: OPPONENT_ID,
+      hp: 2,
+      card_id: 101,
+      abilities: [technique_defender_ability]
+    )
+
+    add_technique(
+      position: [0, 2],
+      player_id: OPPONENT_ID,
+      hp: 3,
+      card_id: 102,
+      abilities: [technique_defender_ability]
+    )
+
+    events = []
+    result, = apply_damage(8, events: events)
+
+    # Первый защитник принимает 3 урона,
+    # второй принимает оставшиеся 2.
+    assert_nil @state["field"][0][2]
+    assert_nil @state["field"][0][1]
+
+    # Оставшиеся 3 единицы урона получает цель.
+    assert_equal 7, @state["field"][1][2]["hp"]
+
+    assert_equal 3, result[:damage]
+    assert_equal 10, result[:hp_before]
+    assert_equal 7, result[:hp_after]
+
+    graveyard = @state["players"][OPPONENT_ID.to_s]["graveyard"]
+
+    assert_equal [102, 101], graveyard.map { |card| card["card_id"] }
+
+    assert_equal(
+      %w[
+        technique_damaged
+        technique_destroyed
+        technique_damaged
+        technique_destroyed
+      ],
+      events.map { |event| event[:type] }
+    )
+
+    damage_events = events.select { |event| event[:type] == "technique_damaged" }
+
+    assert_equal [3, 2], damage_events.map { |event| event[:damage] }
+  end
+
   test "does not modify original state when caller passes a copy" do
     add_technique(
       position: [0, 1],

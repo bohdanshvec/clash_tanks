@@ -46,17 +46,26 @@ module GameEngine
 
         remaining_damage = @damage
 
-        defender = GameEngine::Abilities::Techniques::ProtectionResolver.call(
+        defenders = GameEngine::Abilities::Techniques::ProtectionResolver.call(
           state: @state,
           target: @target,
           target_position: @target_position
-        ).first
+        )
 
-        if defender
+        defenders.each do |defender|
+          break if remaining_damage <= 0
+
+          technique = defender[:technique]
+          defender_hp = technique["hp"].to_i
+
+          next if defender_hp <= 0
+
           absorbed_damage = [
             remaining_damage,
-            defender[:technique]["hp"].to_i
+            defender_hp
           ].min
+
+          next if absorbed_damage <= 0
 
           damage_defender(defender, absorbed_damage)
 
