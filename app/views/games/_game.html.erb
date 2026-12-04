@@ -876,6 +876,12 @@
       <%# Информация соперника. %>
       <aside class="game-board__player-info game-board__player-info--enemy">
 
+        <%# Невидимая область той же высоты, что и кнопка сдачи игрока. %>
+        <div
+          class="game-board__action game-board__action--surrender game-board__action--surrender-placeholder"
+          aria-hidden="true">
+        </div>
+
         <% if opponent_player %>
 
           <p class="game-board__player-name">

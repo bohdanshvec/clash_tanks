@@ -634,24 +634,16 @@ body.game-page .game {
 }
 
 /* =========================================================
-   Информационная колонка соперника — компактное расположение
+   Симметричное расположение информационных колонок
    ========================================================= */
 
 .game-board__player-info--enemy {
-  justify-content: center;
-  gap: clamp(5px, 0.7vw, 10px);
+  justify-content: flex-start;
 }
 
-.game-board__player-info--enemy .game-board__player-name {
-  flex: 0 0 auto;
-  margin: 0 0 4px;
-}
+/* Резервируем место под кнопку сдачи противника. */
 
-.game-board__player-info--enemy .game-board__info-item {
-  flex: 0 0 auto;
-  margin: 0;
-}
-
-.game-board__player-info--enemy .game-board__info-item:not(:last-child) {
-  padding-bottom: clamp(2px, 0.5vw, 7px);
+.game-board__action--surrender-placeholder {
+  visibility: hidden;
+  pointer-events: none;
 }

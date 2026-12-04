@@ -317,6 +317,13 @@ html.mobile-game-fullscreen body.game-page
   flex: 0 0 auto;
 }
 
+/* Невидимая область кнопки сдачи сохраняет её высоту. */
+
+html.mobile-game-fullscreen body.game-page
+.game .game-board__action--surrender-placeholder {
+  min-height: 40px;
+}
+
 html.mobile-game-fullscreen body.game-page
 .game .game-board__action--end-turn {
   margin-top: 0;
@@ -491,21 +498,12 @@ html.mobile-game-fullscreen body.game-page
   line-height: 1;
 }
 
-/* Компактная информационная колонка соперника в fullscreen */
+/* Одинаковое вертикальное расположение обеих колонок. */
 
+html.mobile-game-fullscreen body.game-page
+.game .game-board__player-info--own,
 html.mobile-game-fullscreen body.game-page
 .game .game-board__player-info--enemy {
-  justify-content: center;
-  gap: 8px;
-}
-
-/* =========================================================
-   Mobile Fullscreen — фиксированные интервалы в колонке
-   текущего игрока
-   ========================================================= */
-
-html.mobile-game-fullscreen body.game-page
-.game .game-board__player-info--own {
   justify-content: flex-start;
   gap: 8px;
 }
@@ -513,15 +511,21 @@ html.mobile-game-fullscreen body.game-page
 /* Убираем дополнительные отступы — расстояния задаёт gap */
 
 html.mobile-game-fullscreen body.game-page
-.game .game-board__player-info--own .game-board__player-name {
+.game .game-board__player-info--own .game-board__player-name,
+html.mobile-game-fullscreen body.game-page
+.game .game-board__player-info--enemy .game-board__player-name {
   margin: 0;
 }
 
 html.mobile-game-fullscreen body.game-page
-.game .game-board__player-info--own .game-board__info-item {
+.game .game-board__player-info--own .game-board__info-item,
+html.mobile-game-fullscreen body.game-page
+.game .game-board__player-info--enemy .game-board__info-item {
   flex: 0 0 auto;
   margin: 0;
 }
+
+
 
 /* Кнопка и placeholder всегда остаются внизу */
 
