@@ -1,5 +1,5 @@
 /* =========================================================
-   Clash Tanks — Header и основная навигация
+   Tank Strategist — Header и основная навигация
    Stage 24
    ========================================================= */
 
@@ -66,9 +66,9 @@
   display: inline-block;
 
   color: #e0c68d;
-  font-size: 24px;
+  font-size: 19px;
   font-weight: 800;
-  letter-spacing: 2px;
+  letter-spacing: 1.2px;
   line-height: 1.2;
   text-decoration: none;
   white-space: nowrap;
@@ -229,7 +229,8 @@
   }
 
   .app-header__logo {
-    font-size: 21px;
+    font-size: 17px;
+    letter-spacing: 0.8px;
   }
 
   .app-header__nav {

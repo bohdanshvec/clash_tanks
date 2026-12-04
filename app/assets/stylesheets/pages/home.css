@@ -1,5 +1,5 @@
 /* =========================================================
-   Clash Tanks — главная страница
+   Tank Strategist— главная страница
    Stage 24
    ========================================================= */
 
@@ -59,14 +59,18 @@
 /* Название игры */
 
 .home-hero__title {
+  max-width: 100%;
   margin: 0 0 24px;
 
   color: #e9d4a0;
 
-  font-size: clamp(42px, 7vw, 82px);
+  font-size: clamp(30px, 5.8vw, 64px);
   font-weight: 900;
-  letter-spacing: 5px;
+  letter-spacing: 2.5px;
   line-height: 1.1;
+
+  overflow-wrap: anywhere;
+  text-wrap: balance;
 
   text-shadow:
     0 3px 0 #51472f,
@@ -169,7 +173,8 @@
   }
 
   .home-hero__title {
-    letter-spacing: 2px;
+    font-size: clamp(24px, 5.5vw, 36px);
+    letter-spacing: 1px;
   }
 
   .home-hero__actions {

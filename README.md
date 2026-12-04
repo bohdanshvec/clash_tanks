@@ -1,1 +1,1 @@
-# Kard game Clash_Tanks
+# Tank Strategist

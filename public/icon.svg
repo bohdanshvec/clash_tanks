@@ -1,3 +1,69 @@
-<svg width="512" height="512" xmlns="http://www.w3.org/2000/svg">
-  <circle cx="256" cy="256" r="256" fill="red"/>
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="512"
+     height="512"
+     viewBox="0 0 512 512">
+
+  <rect
+    width="512"
+    height="512"
+    rx="96"
+    fill="#202720"/>
+
+  <rect
+    x="20"
+    y="20"
+    width="472"
+    height="472"
+    rx="82"
+    fill="none"
+    stroke="#C9B27A"
+    stroke-width="12"/>
+
+  <!-- Верхняя часть танка -->
+  <path
+    d="M176 190 H336 V245 H176 Z"
+    fill="#C9B27A"/>
+
+  <!-- Башня -->
+  <path
+    d="M215 145 H297 L320 190 H192 Z"
+    fill="#E0C68D"/>
+
+  <!-- Ствол -->
+  <path
+    d="M285 158 H405 V178 H285 Z"
+    fill="#E0C68D"/>
+
+  <!-- Корпус -->
+  <path
+    d="M126 245 H386 L425 305 H87 Z"
+    fill="#C9B27A"/>
+
+  <!-- Гусеницы -->
+  <rect
+    x="83"
+    y="310"
+    width="346"
+    height="65"
+    rx="30"
+    fill="#E0C68D"/>
+
+  <!-- Внутренняя часть гусениц -->
+  <rect
+    x="112"
+    y="325"
+    width="288"
+    height="35"
+    rx="16"
+    fill="#202720"/>
+
+  <!-- Катки -->
+  <g fill="#C9B27A">
+    <circle cx="155" cy="342" r="11"/>
+    <circle cx="205" cy="342" r="11"/>
+    <circle cx="255" cy="342" r="11"/>
+    <circle cx="305" cy="342" r="11"/>
+    <circle cx="355" cy="342" r="11"/>
+  </g>
+
 </svg>

@@ -1,10 +1,24 @@
 <!DOCTYPE html>
 <html data-controller="site-fullscreen">
-  <head>
-    <title><%= content_for(:title) || "Clash Tanks" %></title>
+<head>
+    <% page_title = content_for(:title) || "Tank Strategist" %>
+    <% page_description = "Tank Strategist — тактична карткова стратегія про танкові битви. Створюй колоди, командуй бойовою технікою та перемагай суперника." %>
+
+    <title><%= page_title %></title>
+
+    <meta name="description" content="<%= page_description %>">
+    <meta name="theme-color" content="#202720">
+
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Tank Strategist">
+    <meta property="og:title" content="<%= page_title %>">
+    <meta property="og:description" content="<%= page_description %>">
+
+    <meta name="twitter:card" content="summary">
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="application-name" content="Clash Tanks">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <%= csrf_meta_tags %>
     <%= csp_meta_tag %>
@@ -14,8 +28,8 @@
     <%# Enable PWA manifest for installable apps (make sure to enable in config/routes.rb too!) %>
     <%#= tag.link rel: "manifest", href: pwa_manifest_path(format: :json) %>
 
-    <link rel="icon" href="/icon.png" type="image/png">
-    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" sizes="any">
+    <link rel="icon" href="/icon.png" type="image/png" sizes="512x512">
     <link rel="apple-touch-icon" href="/icon.png">
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
@@ -39,7 +53,7 @@
       <div class="app-header__inner">
 
         <div class="app-header__brand">
-        <%= link_to "CLASH TANKS", root_path, class: "app-header__logo" %>
+        <%= link_to "TANK STRATEGIST", root_path, class: "app-header__logo" %>
 
         <%= link_to "Головна", root_path,
                     class: "app-header__nav-link app-header__nav-link--home #{'app-header__nav-link--active' if current_page?(root_path)}",
