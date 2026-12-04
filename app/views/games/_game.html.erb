@@ -232,13 +232,15 @@
             </span>
           </p>
 
-          <% if visible_state["current_player_id"].to_s == current_player_id %>
-            <div class="game-board__action game-board__action--end-turn">
+          <div class="game-board__action game-board__action--end-turn">
+            <% if visible_state["current_player_id"].to_s == current_player_id %>
               <%= button_to "Кінець ходу",
                             end_turn_path(game),
                             method: :post %>
-            </div>
-          <% end %>
+            <% else %>
+              <span class="game-board__action-placeholder" aria-hidden="true"></span>
+            <% end %>
+          </div>
 
         <% end %>
 

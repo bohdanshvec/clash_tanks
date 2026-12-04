@@ -237,7 +237,7 @@ body.game-page .game {
   align-items: stretch;
   justify-content: flex-start;
 
-  gap: clamp(3px, 1.4vw, 20px);
+  gap: 0;
 
   width: 100%;
   height: var(--battlefield-height);
@@ -249,6 +249,15 @@ body.game-page .game {
 
   box-sizing: border-box;
   color: #e9d4a0;
+}
+
+/* Постоянное место под кнопку сдачи.
+   Даже когда кнопка скрыта, высота колонки не меняется. */
+
+.game-board__action--surrender {
+  flex: 0 0 auto;
+  min-height: 36px;
+  margin: 0 0 2px;
 }
 
 /* Имя участника в информационной колонке */
@@ -276,6 +285,10 @@ body.game-page .game {
   flex-direction: column;
   align-items: center;
   justify-content: center;
+
+  flex: 0 1 auto;
+  min-height: 0;
+
   gap: clamp(2px, 0.5vw, 7px);
 
   margin: 0;
@@ -331,6 +344,18 @@ body.game-page .game {
   font-size: 16px;
   font-weight: 700;
   line-height: 1.2;
+}
+
+/* Информация игрока располагается с постоянными промежутками. */
+
+.game-board__player-name {
+  flex: 0 0 auto;
+  margin-bottom: clamp(3px, 0.5vw, 7px);
+}
+
+.game-board__info-item {
+  flex: 0 0 auto;
+  margin-bottom: clamp(3px, 0.5vw, 7px);
 }
 
 /* =========================================================
@@ -491,10 +516,21 @@ body.game-page .game {
    --------------------------------------------------------- */
 
 .game-board__action--end-turn {
-  flex-shrink: 0;
+  flex: 0 0 auto;
 
-  margin-top: auto;
-  padding-top: clamp(2px, 1vw, 16px);
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.game-board__action-placeholder {
+  display: block;
+  width: 100%;
+  min-height: clamp(30px, 4.5vw, 64px);
+}
+
+.game-board__action--surrender {
+  flex: 0 0 auto;
+  margin: 0 0 2px;
 }
 
 .game-board__action--end-turn button[type="submit"] {
@@ -595,4 +631,27 @@ body.game-page .game {
   justify-content: center;
 
   line-height: 1;
+}
+
+/* =========================================================
+   Информационная колонка соперника — компактное расположение
+   ========================================================= */
+
+.game-board__player-info--enemy {
+  justify-content: center;
+  gap: clamp(5px, 0.7vw, 10px);
+}
+
+.game-board__player-info--enemy .game-board__player-name {
+  flex: 0 0 auto;
+  margin: 0 0 4px;
+}
+
+.game-board__player-info--enemy .game-board__info-item {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+.game-board__player-info--enemy .game-board__info-item:not(:last-child) {
+  padding-bottom: clamp(2px, 0.5vw, 7px);
 }

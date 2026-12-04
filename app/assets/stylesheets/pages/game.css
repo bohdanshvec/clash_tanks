@@ -296,16 +296,41 @@ html.mobile-game-fullscreen body.game-page .game .hand {
    --------------------------------------------------------- */
 
 html.mobile-game-fullscreen body.game-page .game .game-board__player-info {
-  gap: 20px;
-  padding: 12px 4px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  gap: 8px;
+  padding: 8px 4px;
+
+  box-sizing: border-box;
+  min-height: 0;
+
+  min-width: 0;
+  overflow: hidden;
+}
+
+html.mobile-game-fullscreen body.game-page
+.game .game-board__action--surrender,
+html.mobile-game-fullscreen body.game-page
+.game .game-board__action--end-turn {
+  flex: 0 0 auto;
+}
+
+html.mobile-game-fullscreen body.game-page
+.game .game-board__action--end-turn {
+  margin-top: 0;
+  padding-top: 0;
 }
 
 html.mobile-game-fullscreen body.game-page .game .game-board__info-item {
-  gap: 7px;
+  flex: 0 1 auto;
+  min-height: 0;
+  gap: 4px;
 }
 
 html.mobile-game-fullscreen body.game-page .game .game-board__info-item:not(:last-child) {
-  padding-bottom: 12px;
+  padding-bottom: 4px;
 }
 
 html.mobile-game-fullscreen body.game-page .game .game-board__info-label {
@@ -314,6 +339,9 @@ html.mobile-game-fullscreen body.game-page .game .game-board__info-label {
 
 html.mobile-game-fullscreen body.game-page .game .game-board__player-name {
   font-size: 16px;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  min-width: 0;
 }
 
 html.mobile-game-fullscreen body.game-page .game .game-board__info-item strong {
@@ -412,13 +440,13 @@ html.mobile-game-fullscreen body.game-page .game .game-board__action--end-turn b
 /* Количество карт и ресурсов */
 html.mobile-game-fullscreen body.game-page
 .game .game-board__info-item > strong.game-board__info-value {
-  font-size: 36px;
+  font-size: 28px;
 }
 
 /* Прогноз ресурсов от объектов на поле */
 html.mobile-game-fullscreen body.game-page
 .game .game-board__info-item .game-board__fuel-on-field strong {
-  font-size: 24px;
+  font-size: 16px;
 }
 
 /* ---------------------------------------------------------
@@ -463,9 +491,42 @@ html.mobile-game-fullscreen body.game-page
   line-height: 1;
 }
 
+/* Компактная информационная колонка соперника в fullscreen */
 
-/* Временная диагностика: проверка кнопки конца хода */
 html.mobile-game-fullscreen body.game-page
-.game-board__player-info--own .game-board__player-name {
-  display: none;
+.game .game-board__player-info--enemy {
+  justify-content: center;
+  gap: 8px;
+}
+
+/* =========================================================
+   Mobile Fullscreen — фиксированные интервалы в колонке
+   текущего игрока
+   ========================================================= */
+
+html.mobile-game-fullscreen body.game-page
+.game .game-board__player-info--own {
+  justify-content: flex-start;
+  gap: 8px;
+}
+
+/* Убираем дополнительные отступы — расстояния задаёт gap */
+
+html.mobile-game-fullscreen body.game-page
+.game .game-board__player-info--own .game-board__player-name {
+  margin: 0;
+}
+
+html.mobile-game-fullscreen body.game-page
+.game .game-board__player-info--own .game-board__info-item {
+  flex: 0 0 auto;
+  margin: 0;
+}
+
+/* Кнопка и placeholder всегда остаются внизу */
+
+html.mobile-game-fullscreen body.game-page
+.game .game-board__player-info--own .game-board__action--end-turn {
+  margin-top: auto;
+  flex: 0 0 auto;
 }
