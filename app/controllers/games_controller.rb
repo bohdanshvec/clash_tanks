@@ -114,6 +114,8 @@ class GamesController < ApplicationController
 		  state: @game.state,
 		  player_id: @current_player_id
 		)
+
+    @player_display_names = game_player_display_names(@game)
 	end
 	
 	def run_ai_turn
@@ -308,6 +310,21 @@ class GamesController < ApplicationController
   end
 
   private
+
+  def game_player_display_names(game)
+    game.game_players.includes(:player).each_with_object({}) do |game_player, names|
+      player = game_player.player
+
+      names[player.id.to_s] =
+        if player.guest?
+          "Гість"
+        elsif player.ai?
+          "ШІ"
+        else
+          player.display_name
+        end
+    end
+  end
   
 	def run_ai_turns_if_needed(broadcast_each_action: false)
 		return unless @game.started?
@@ -403,6 +420,8 @@ class GamesController < ApplicationController
   end
 
   def broadcast_game_update(events)
+    player_display_names = game_player_display_names(@game)
+
     @game.state["players"].keys.each do |player_id|
       visible_state = GameEngine::VisibleState.call(
         state: @game.state,
@@ -417,6 +436,7 @@ class GamesController < ApplicationController
           game: @game,
           visible_state: visible_state,
           current_player_id: player_id,
+          player_display_names: player_display_names,
           events: events
         }
       )

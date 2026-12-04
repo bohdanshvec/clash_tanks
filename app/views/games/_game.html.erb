@@ -163,6 +163,10 @@
 
         <% if current_player %>
 
+          <p class="game-board__player-name">
+            <%= player_display_names[current_player_id] %>
+          </p>
+
           <p class="game-board__info-item">
             <span class="game-board__info-label">Час</span>
             <strong
@@ -871,6 +875,10 @@
       <aside class="game-board__player-info game-board__player-info--enemy">
 
         <% if opponent_player %>
+
+          <p class="game-board__player-name">
+            <%= player_display_names[opponent_player_id] %>
+          </p>
 
           <p class="game-board__info-item">
             <span class="game-board__info-label">Час</span>
