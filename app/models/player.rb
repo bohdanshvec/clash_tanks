@@ -1,4 +1,9 @@
 class Player < ApplicationRecord
+
+  STATISTICS_PRIOR_WINS = 10
+  STATISTICS_PRIOR_BATTLES = 20
+  STATISTICS_MINIMUM_BATTLES = 5
+
   has_secure_password
 
   has_many :game_players
@@ -22,12 +27,14 @@ class Player < ApplicationRecord
 
   scope :statistics_leaders, -> {
     registered_humans
-      .where("battles_count > 0")
+      .where("battles_count >= ?", STATISTICS_MINIMUM_BATTLES)
       .order(
         Arel.sql(
+          "((wins_count + #{STATISTICS_PRIOR_WINS})::numeric / " \
+          "(battles_count + #{STATISTICS_PRIOR_BATTLES})) DESC, " \
           "wins_count DESC, " \
-          "(wins_count::numeric / battles_count) DESC, " \
-          "battles_count DESC, id ASC"
+          "battles_count DESC, " \
+          "id ASC"
         )
       )
       .limit(100)
