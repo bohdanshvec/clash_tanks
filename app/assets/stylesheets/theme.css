@@ -121,15 +121,13 @@
  * Игровые элементы управления здесь не изменяем.
  */
 
-.form-control,
-.form-select {
+.form-control {
   background-color: var(--ct-surface);
   color: var(--ct-text);
   border-color: var(--ct-border);
 }
 
-.form-control:focus,
-.form-select:focus {
+.form-control:focus {
   background-color: var(--ct-surface);
   color: var(--ct-text);
   border-color: var(--ct-primary);
