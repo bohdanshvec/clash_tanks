@@ -115,19 +115,6 @@
   --bs-btn-active-border-color: var(--ct-primary-hover);
 }
 
-.btn-outline-primary {
-  --bs-btn-color: var(--ct-primary-hover);
-  --bs-btn-border-color: var(--ct-primary);
-
-  --bs-btn-hover-color: #151a18;
-  --bs-btn-hover-bg: var(--ct-primary);
-  --bs-btn-hover-border-color: var(--ct-primary);
-
-  --bs-btn-active-color: #151a18;
-  --bs-btn-active-bg: var(--ct-primary);
-  --bs-btn-active-border-color: var(--ct-primary);
-}
-
 /*
  * Стандартные формы Bootstrap.
  *

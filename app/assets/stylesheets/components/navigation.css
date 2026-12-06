@@ -22,7 +22,7 @@
   margin: 0;
   padding: 0;
 
-  background: #202720;
+  background: var(--ct-header-bg);
   border-bottom: 2px solid var(--ct-header-border);
 
   color: var(--ct-header-text);

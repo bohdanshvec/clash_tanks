@@ -1,22 +1,7 @@
 /*
-@import "pages/play-decks.css";
-@import "pages/deck-index.css";
-@import "components/deck-cards.css";
-@import "pages/deck-preview.css";
-@import "pages/deck-editor.css";
-@import "pages/cards-index.css";
-@import "components/cards.css";
-@import "pages/game.css";
-@import "components/battlefield.css";
-@import "components/headquarters-field.css";
-@import "components/technique-field.css";
-@import "components/platoon-field.css";
-@import "components/game-effects.css";
-@import "pages/game-ui.css";
-@import "components/navigation.css";
-@import "pages/rules.css";
-@import "pages/home.css";
-@import "components/text-theme.css";
-@import "pages/statistics.css";
-@import "pages/auth.css";
-*/
+ * Стили проекта подключаются через stylesheet_link_tag :app
+ * в app/views/layouts/application.html.erb.
+ *
+ * Propshaft включает файлы из app/assets/stylesheets
+ * автоматически. Не добавляйте сюда повторные @import.
+ */
