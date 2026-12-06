@@ -478,11 +478,6 @@ body.game-page .game {
    Здатися — компактная кнопка сверху
    --------------------------------------------------------- */
 
-.game-board__action--surrender {
-  flex-shrink: 0;
-  margin: 0 0 2px;
-}
-
 .game-board__action--surrender button[type="submit"] {
   max-width: 112px;
 
@@ -526,11 +521,6 @@ body.game-page .game {
   display: block;
   width: 100%;
   min-height: clamp(30px, 4.5vw, 64px);
-}
-
-.game-board__action--surrender {
-  flex: 0 0 auto;
-  margin: 0 0 2px;
 }
 
 .game-board__action--end-turn button[type="submit"] {

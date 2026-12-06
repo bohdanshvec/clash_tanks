@@ -121,6 +121,9 @@
 /* Общая карточка колоды */
 
 .deck-card {
+  position: relative;
+  z-index: 1;
+
   display: flex;
   flex-direction: column;
   align-items: stretch;
@@ -258,11 +261,6 @@
    ========================================================= */
 
 /* Карточка колоды располагается поверх соседних при наведении */
-
-.deck-card {
-  position: relative;
-  z-index: 1;
-}
 
 .deck-card:hover {
   z-index: 100;
