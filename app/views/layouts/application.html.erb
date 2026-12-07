@@ -39,10 +39,14 @@
     <%= stylesheet_link_tag :app,
                             "data-turbo-track": "reload" %>
 
+    <%= stylesheet_link_tag :ruby_native %>
+
     <%= javascript_importmap_tags %>
   </head>
 
   <body class="<%= 'game-page' if controller_name == 'games' %>">
+    <%= native_tabs_tag %>
+    <%= native_identity_tag(current_player&.id) %>
     <header class="app-header" role="banner">
       <div class="app-header__inner">
 
