@@ -153,6 +153,15 @@
 }
 
 /* =========================================================
+   Ruby Native — скрытие кнопки полноэкранного режима
+   ========================================================= */
+
+html.native-game-mode body.game-page
+.game .game-top > .app-header__fullscreen {
+  display: none;
+}
+
+/* =========================================================
    Mobile Fullscreen — масштабирование всей игровой композиции
    Класс mobile-game-fullscreen ставится на <html> скриптом
    site_fullscreen_controller.js только на странице с игрой.
@@ -533,4 +542,19 @@ html.mobile-game-fullscreen body.game-page
 .game .game-board__player-info--own .game-board__action--end-turn {
   margin-top: auto;
   flex: 0 0 auto;
+}
+
+/* =========================================================
+   Ruby Native — увеличение выбранной карты
+   ========================================================= */
+
+html.native-game-mode body.game-page
+.game .hand .catalog-card.catalog-card--hand.game-object--selected {
+  position: relative;
+  z-index: 200;
+
+  transform: translateY(-18px) scale(1.35);
+  transform-origin: center bottom;
+
+  transition: transform 0.15s ease;
 }
