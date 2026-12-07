@@ -1,6 +1,7 @@
+
 <div
   class="game-screen"
-  data-controller="ai-turn"
+  data-controller="ai-turn<%= ' native-game-mode' if native_app? %>"
   data-ai-turn-url-value="<%= run_ai_turn_path(@game) %>"
   data-ai-turn-enabled-value="<%= @game.mode == "ai" %>"
 >

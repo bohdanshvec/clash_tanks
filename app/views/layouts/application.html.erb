@@ -48,7 +48,7 @@
     <%= native_tabs_tag(
       enabled: !(controller_name == "games" &&
                  action_name == "show" &&
-                 @game&.started?)
+                 @game.present?)
     ) %>
     <%= native_identity_tag(current_player&.id) %>
     <header class="app-header" role="banner">
@@ -88,15 +88,17 @@
 
         <div class="app-header__player">
 
-          <button
-            type="button"
-            class="app-header__fullscreen"
-            data-site-fullscreen-target="button"
-            data-action="click->site-fullscreen#toggle"
-            aria-pressed="false"
-          >
-            На весь екран
-          </button>
+          <% unless native_app? %>
+            <button
+              type="button"
+              class="app-header__fullscreen"
+              data-site-fullscreen-target="button"
+              data-action="click->site-fullscreen#toggle"
+              aria-pressed="false"
+            >
+              На весь екран
+            </button>
+          <% end %>
 
           <% if registered_player? %>
             <span class="app-header__username">

@@ -152,9 +152,12 @@ export default class extends Controller {
   syncGameState() {
     const game = this.element.querySelector(".game")
 
+    const nativeModeActive =
+      this.element.classList.contains("native-game-mode")
+
     this.element.classList.toggle(
       "mobile-game-fullscreen",
-      this.mobileModeActive && Boolean(game)
+      (this.mobileModeActive || nativeModeActive) && Boolean(game)
     )
 
     this.observeGameContent()
@@ -223,7 +226,10 @@ export default class extends Controller {
   }
 
   resizeMobileLayout() {
-    if (!this.mobileModeActive) return
+    if (
+      !this.mobileModeActive &&
+      !this.element.classList.contains("native-game-mode")
+    ) return
 
     const game = this.element.querySelector(".game")
     const gameContent = game?.querySelector(".game-content")

@@ -138,15 +138,17 @@
         <% end %>
       </div>
 
-      <button
-        type="button"
-        class="app-header__fullscreen"
-        data-site-fullscreen-target="button"
-        data-action="click->site-fullscreen#toggle"
-        aria-pressed="false"
-      >
-        На весь екран
-      </button>
+        <% unless native_app? %>
+          <button
+            type="button"
+            class="app-header__fullscreen"
+            data-site-fullscreen-target="button"
+            data-action="click->site-fullscreen#toggle"
+            aria-pressed="false"
+          >
+            На весь екран
+          </button>
+        <% end %>
 
     </section>
 
