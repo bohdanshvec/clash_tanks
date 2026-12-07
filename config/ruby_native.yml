@@ -101,24 +101,41 @@ appearance:
 # Configure the native tab bar on the bottom of the screen.
 # https://rubynative.com/docs/tabs
 tabs:
-  # Icons are SF Symbols on iOS and Material Icons on Android.
-  # https://rubynative.com/docs/icons
-  - title: Home
+  - title: Головна
     path: /
-    icon: house
-  - title: Rules
-    path: /rules
-    icon: list.bullet
-  - title: Play
-    path: /play
-    icon: list.bullet
-  - title: Decks
-    path: /decks
-    icon: list.bullet
-  - title: Statistics
-    path: /statistics
-    icon: list.bullet
+    icons:
+      ios: house
+      android: home
 
+  - title: Правила
+    path: /rules
+    icons:
+      ios: book.closed
+      android: menu_book
+
+  - title: Карти
+    path: /cards
+    icons:
+      ios: rectangle.stack
+      android: style
+
+  - title: Грати
+    path: /play
+    icons:
+      ios: play.fill
+      android: play_arrow
+
+  - title: Колоди
+    path: /decks
+    icons:
+      ios: square.stack.3d.up
+      android: layers
+
+  - title: Статистика
+    path: /statistics
+    icons:
+      ios: chart.bar
+      android: bar_chart
   # Per-tab options (add to any tab above):
   #
   #   # Localize this tab's title. Put the copy in your app's own locale files

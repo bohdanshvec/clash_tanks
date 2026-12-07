@@ -45,7 +45,11 @@
   </head>
 
   <body class="<%= 'game-page' if controller_name == 'games' %>">
-    <%= native_tabs_tag %>
+    <%= native_tabs_tag(
+      enabled: !(controller_name == "games" &&
+                 action_name == "show" &&
+                 @game&.started?)
+    ) %>
     <%= native_identity_tag(current_player&.id) %>
     <header class="app-header" role="banner">
       <div class="app-header__inner">
