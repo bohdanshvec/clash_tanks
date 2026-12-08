@@ -58,39 +58,29 @@
                 <%= render "cards/card",
                            card: deck.headquarters_card %>
 
-              </div>
+                <div class="deck-card__overlay">
 
-              <section class="deck-card__info">
+                  <h2>
+                    <%= deck.name %>
+                  </h2>
 
-                <h2>
-                  <%= deck.name %>
-                </h2>
-
-                <div class="deck-card__metrics">
-
-                  <p class="deck-card__metric">
-
-                    <span>Карт</span>
-
+                  <p>
+                    Карт:
                     <strong class="deck-card__count <%= 'deck-card__count--incomplete' if card_count != Deck::DECK_SIZE %>">
                       <%= card_count %>/<%= Deck::DECK_SIZE %>
                     </strong>
-
                   </p>
 
-                  <p class="deck-card__metric">
-
-                    <span>Вага</span>
-
-                    <strong>
+                  <p>
+                    Вага:
+                    <strong class="<%= 'deck-card__weight--incomplete' if card_count != Deck::DECK_SIZE %>">
                       <%= deck.weight %>
                     </strong>
-
                   </p>
 
                 </div>
 
-              </section>
+              </div>
 
               <div class="deck-card__actions">
 
@@ -156,41 +146,31 @@
               <%= render "cards/card",
                          card: headquarters_card %>
 
-            </div>
+              <div class="deck-card__overlay">
 
-            <section class="deck-card__info">
+                <h2>
+                  <%= deck[:name] %>
+                </h2>
 
-              <h2>
-                <%= deck[:name] %>
-              </h2>
-
-              <div class="deck-card__metrics">
-
-                <p class="deck-card__metric">
-
-                  <span>Карт</span>
-
+                <p>
+                  Карт:
                   <strong class="deck-card__count <%= 'deck-card__count--incomplete' if card_count != Deck::DECK_SIZE %>">
                     <%= card_count %>/<%= Deck::DECK_SIZE %>
                   </strong>
-
                 </p>
 
-                <p class="deck-card__metric">
-
-                  <span>Вага</span>
-
-                  <strong>
+                <p>
+                  Вага:
+                  <strong class="<%= 'deck-card__weight--incomplete' if card_count != Deck::DECK_SIZE %>">
                     <%= deck[:cards].sum { |card|
                       card.weight * deck[:card_quantities].fetch(card.code)
                     } %>
                   </strong>
-
                 </p>
 
               </div>
 
-            </section>
+            </div>
 
             <div class="deck-card__actions">
 

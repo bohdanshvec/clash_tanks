@@ -149,6 +149,70 @@
   flex: 0 0 auto;
 }
 
+/* =========================================================
+   Название, количество карт и вес поверх изображения Штаба
+   ========================================================= */
+
+.decks-page .deck-card__headquarters {
+  position: relative;
+}
+
+.decks-page .deck-card__overlay {
+  position: absolute;
+  z-index: 5;
+
+  top: 16%;
+  left: 9%;
+  right: 7%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  color: #e0c68d;
+  text-align: center;
+
+  text-shadow:
+    1px 1px 2px #000,
+    -1px -1px 2px #000,
+    0 0 5px rgba(0, 0, 0, 0.9);
+
+  pointer-events: none;
+}
+
+.decks-page .deck-card__overlay h2 {
+  width: 100%;
+  margin: 0;
+
+  color: #e0c68d;
+
+  font-size: clamp(15px, 1.3vw, 19px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+}
+
+.decks-page .deck-card__overlay p {
+  margin: 0;
+
+  color: #e0c68d;
+
+  font-size: clamp(12px, 1.15vw, 16px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.decks-page .deck-card__overlay strong {
+  font-weight: 900;
+}
+
+/* Красный вес неполной колоды */
+
+.decks-page .deck-card__weight--incomplete {
+  color: var(--text-error) !important;
+}
+
 .deck-card__headquarters .catalog-card {
   width: 255px;
   flex: 0 0 255px;
