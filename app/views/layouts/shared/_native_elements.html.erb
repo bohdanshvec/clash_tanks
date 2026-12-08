@@ -1,0 +1,7 @@
+<%= native_tabs_tag(
+  enabled: !(controller_name == "games" &&
+             action_name == "show" &&
+             @game.present?)
+) %>
+
+<%= native_identity_tag(current_player&.id) %>

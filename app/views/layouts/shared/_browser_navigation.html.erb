@@ -1,0 +1,23 @@
+<nav class="app-header__nav" aria-label="Основна навігація">
+
+  <%= link_to "Правила", rules_path,
+              class: "app-header__nav-link #{'app-header__nav-link--active' if current_page?(rules_path)}",
+              aria: (current_page?(rules_path) ? { current: "page" } : {}) %>
+
+  <%= link_to "Карти", cards_path,
+              class: "app-header__nav-link #{'app-header__nav-link--active' if request.path.start_with?('/cards')}",
+              aria: (request.path.start_with?('/cards') ? { current: "page" } : {}) %>
+
+  <%= link_to "Грати", play_path,
+              class: "app-header__nav-link app-header__nav-link--play #{'app-header__nav-link--active' if current_page?(play_path)}",
+              aria: (current_page?(play_path) ? { current: "page" } : {}) %>
+
+  <%= link_to "Колоди", decks_path,
+              class: "app-header__nav-link #{'app-header__nav-link--active' if request.path.start_with?('/decks')}",
+              aria: (request.path.start_with?('/decks') ? { current: "page" } : {}) %>
+
+  <%= link_to "Статистика", statistics_path,
+              class: "app-header__nav-link #{'app-header__nav-link--active' if current_page?(statistics_path)}",
+              aria: (current_page?(statistics_path) ? { current: "page" } : {}) %>
+
+</nav>

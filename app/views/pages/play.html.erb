@@ -1,25 +1,9 @@
-
 <div
   class="play-decks-page"
   data-controller="deck-preview"
 >
-  <header class="cards-page__header page-title-panel">
-    <h1>Грати</h1>
 
-    <p>
-      <strong>Бій з АІ:</strong>
-      грати зі штучним інтелектом можна готовою колодою з вагою
-      <strong>61–73</strong> (АІ — СРСР),
-      <strong>66–80</strong> (АІ — Німеччина) або
-      <strong>71–85</strong> (АІ — США).
-      Діапазон залежить від ваги відповідної колоди АІ та допускає
-      відхилення до 10%.
-      Якщо кнопки «В бій — АІ» немає у будь-якої колоди, її
-      вага не підходить до жодного з доступних діапазонів.
-    </p>
-  </header>
-
-  <h2 class="play-decks-page__section-title">Мої колоди</h2>
+  <h2 class="play-decks-page__section-title">Бойові колоди</h2>
 
   <% if @decks.any? %>
 
@@ -97,4 +81,20 @@
     <% end %>
 
   <% end %>
+
+  <div class="cards-page__header page-title-panel play-decks-page__ai-info">
+    <h1>Грати</h1>
+
+    <p>
+      <strong>Бій з АІ:</strong>
+      грати зі штучним інтелектом можна готовою колодою з вагою
+      <strong>61–73</strong> (АІ — СРСР),
+      <strong>66–80</strong> (АІ — Німеччина) або
+      <strong>71–85</strong> (АІ — США).
+      Діапазон залежить від ваги відповідної колоди АІ та допускає
+      відхилення до 10%.
+      Якщо кнопки «В бій — АІ» немає у будь-якої колоди, її
+      вага не підходить до жодного з доступних діапазонів.
+    </p>
+  </div>
 </div>
