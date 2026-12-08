@@ -91,7 +91,7 @@ class GameControllerConcurrencyTest < ActionDispatch::IntegrationTest
       deck = Deck.create!(
         player: player,
         nation: nation,
-        name: "Concurrency Test Deck",
+        name: "Concurrency Deck",
         headquarters_card: headquarters_card
       )
 

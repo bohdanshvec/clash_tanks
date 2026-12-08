@@ -20,7 +20,7 @@ class GamesControllerAiTest < ActionDispatch::IntegrationTest
 
     @human_deck = create_complete_deck(
       player: @human,
-      name: "Human AI controller deck"
+      name: "Human AI deck"
     )
 
     @ai_deck = create_complete_deck(

@@ -333,6 +333,38 @@ class DeckTest < ActiveSupport::TestCase
     assert_not deck.valid?
     assert_includes deck.errors[:name], "can't be blank"
   end
+
+  test "accepts name with exactly twenty characters" do
+    player = create_player
+    nation = Nation.create!(name: "СССР", code: "ussr")
+    headquarters_card = create_headquarters_card(nation)
+
+    deck = Deck.new(
+      player: player,
+      nation: nation,
+      headquarters_card: headquarters_card,
+      name: "12345678901234567890"
+    )
+
+    assert deck.valid?
+  end
+
+  test "rejects name longer than twenty characters" do
+    player = create_player
+    nation = Nation.create!(name: "СССР", code: "ussr")
+    headquarters_card = create_headquarters_card(nation)
+
+    deck = Deck.new(
+      player: player,
+      nation: nation,
+      headquarters_card: headquarters_card,
+      name: "123456789012345678901"
+    )
+
+    assert_not deck.valid?
+    assert_includes deck.errors[:name],
+                    "не може містити більше 20 символів"
+  end
   
   test "rejects more than fifteen cards" do
     player = create_player

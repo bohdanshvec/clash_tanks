@@ -345,7 +345,7 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     enemy_deck = Deck.create!(
       player: enemy,
       nation: enemy_nation,
-      name: "Enemy Attack Test Deck",
+      name: "Enemy Attack Deck",
       headquarters_card: enemy_headquarters_card
     )
 
@@ -495,7 +495,7 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
 		enemy_deck = Deck.create!(
 		  player: enemy,
 		  nation: enemy_nation,
-		  name: "Enemy HQ Attack Test Deck",
+		  name: "Enemy HQ Attack Deck",
 		  headquarters_card: enemy_headquarters_card
 		)
 
@@ -702,7 +702,7 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     enemy_deck = Deck.create!(
       player: enemy,
       nation: enemy_nation,
-      name: "Invalid Enemy Attack Deck",
+      name: "Invalid Enemy Deck",
       headquarters_card: enemy_headquarters_card
     )
 
@@ -843,7 +843,7 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
     deck = Deck.create!(
       player: player,
       nation: nation,
-      name: "Forbidden Attack Deck",
+      name: "Forbidden Deck",
       headquarters_card: headquarters_card
     )
 
@@ -911,7 +911,7 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
 		enemy_deck = Deck.create!(
 		  player: enemy,
 		  nation: enemy_nation,
-		  name: "Enemy Surrender Test Deck",
+		  name: "Enemy Surrender Deck",
 		  headquarters_card: enemy_headquarters_card
 		)
 
@@ -2239,7 +2239,7 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
 		enemy_deck = Deck.create!(
 		  player: enemy,
 		  nation: enemy_nation,
-		  name: "Enemy Timeout Enemy Deck",
+		  name: "Enemy Timeout Deck",
 		  headquarters_card: enemy_headquarters_card
 		)
 
@@ -2427,7 +2427,7 @@ class GamesControllerTest < ActionDispatch::IntegrationTest
 		enemy_deck = Deck.create!(
 		  player: enemy,
 		  nation: enemy_nation,
-		  name: "Enemy Empty Deck Test Deck",
+		  name: "Enemy Empty Deck",
 		  headquarters_card: enemy_headquarters_card
 		)
 

@@ -1,5 +1,6 @@
 class Deck < ApplicationRecord
   DECK_SIZE = 15
+  NAME_MAX_LENGTH = 20
 
   belongs_to :player
   belongs_to :nation
@@ -9,6 +10,13 @@ class Deck < ApplicationRecord
   has_many :cards, through: :deck_cards
 
   validates :name, presence: true
+
+  validates :name,
+            length: {
+              maximum: NAME_MAX_LENGTH,
+              message: "не може містити більше %{count} символів"
+            },
+            unless: -> { player&.ai? }
 
   validate :headquarters_card_is_headquarters
   validate :headquarters_card_belongs_to_nation

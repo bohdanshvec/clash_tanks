@@ -33,6 +33,7 @@
 
       <%= form.text_field :name,
             required: true,
+            maxlength: Deck::NAME_MAX_LENGTH,
             autocomplete: "off" %>
 
     </div>
