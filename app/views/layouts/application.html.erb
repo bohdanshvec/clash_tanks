@@ -60,6 +60,13 @@
       <% end %>
 
       <%= yield %>
+      
+      <% unless native_app? ||
+                (controller_name == "games" &&
+                 action_name == "show" &&
+                 @game.present?) %>
+        <%= render "layouts/shared/mobile_navigation" %>
+      <% end %>
     </main>
   </body>
 </html>

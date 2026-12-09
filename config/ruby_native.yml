@@ -17,15 +17,25 @@ app:
 
 # Configure the app's colors, theme, and orientation.
 # https://rubynative.com/docs/appearance
+
 appearance:
+  tint_color: "#899b58"
+  background_color: "#151a18"
+  theme: dark
+
+  landscape: true
+
+  android:
+    tab_bar:
+      background_color: "#202824"
   # Color of interactive elements (links, buttons, tab selection).
   # Accepts a hex string, or { light:, dark: } for dark mode support.
-  tint_color: "#007AFF"
+
 
   # Window color behind your pages, shown during transitions and as the
   # safe-area fill. The launch screen color is set in your app's Settings.
   # Accepts a hex string, or { light:, dark: } for dark mode support.
-  background_color: "#FFFFFF"
+
 
   # Light/dark theme. Options:
   #   auto  - follows system setting (default)
@@ -35,7 +45,7 @@ appearance:
 
   # Enable device rotation.
   # Default: false (portrait-only).
-  landscape: true
+
 
   # Brand the navigation bar across the whole app: a centered logo in place of
   # the page title, plus your own bar colors.
@@ -103,21 +113,10 @@ appearance:
 tabs:
   - title: Головна
     path: /
+    auto_route: false
     icons:
       ios: house
       android: home
-
-  - title: Правила
-    path: /rules
-    icons:
-      ios: book.closed
-      android: menu_book
-
-  - title: Карти
-    path: /cards
-    icons:
-      ios: rectangle.stack
-      android: style
 
   - title: Грати
     path: /play
@@ -131,11 +130,17 @@ tabs:
       ios: square.stack.3d.up
       android: layers
 
-  - title: Статистика
-    path: /statistics
+  - title: Карти
+    path: /cards
     icons:
-      ios: chart.bar
-      android: bar_chart
+      ios: rectangle.stack
+      android: style
+
+  - title: Налаштування
+    path: /settings
+    icons:
+      ios: gear
+      android: settings
   # Per-tab options (add to any tab above):
   #
   #   # Localize this tab's title. Put the copy in your app's own locale files

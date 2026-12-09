@@ -1,0 +1,55 @@
+
+<nav class="mobile-bottom-nav" aria-label="Мобільна навігація">
+
+  <%= link_to root_path,
+      class: "mobile-bottom-nav__item #{'mobile-bottom-nav__item--active' if current_page?(root_path)}",
+      aria: (current_page?(root_path) ? { current: "page" } : {}) do %>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M3 10.5 12 3l9 7.5" />
+      <path d="M5.5 9.5V21h13V9.5M9 21v-7h6v7" />
+    </svg>
+    <span>Головна</span>
+  <% end %>
+
+  <%= link_to play_path,
+      class: "mobile-bottom-nav__item #{'mobile-bottom-nav__item--active' if current_page?(play_path)}",
+      aria: (current_page?(play_path) ? { current: "page" } : {}) do %>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 5.5v13l11-6.5z" />
+    </svg>
+    <span>Грати</span>
+  <% end %>
+
+  <%= link_to decks_path,
+      class: "mobile-bottom-nav__item #{'mobile-bottom-nav__item--active' if request.path.start_with?('/decks')}",
+      aria: (request.path.start_with?('/decks') ? { current: "page" } : {}) do %>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M8 4h12v15H8z" />
+      <path d="M5 7H4v14h12v-1" />
+      <path d="M11 8h6M11 11h6" />
+    </svg>
+    <span>Колоди</span>
+  <% end %>
+
+  <%= link_to cards_path,
+      class: "mobile-bottom-nav__item #{'mobile-bottom-nav__item--active' if request.path.start_with?('/cards')}",
+      aria: (request.path.start_with?('/cards') ? { current: "page" } : {}) do %>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="6" y="3" width="13" height="18" rx="1.5" />
+      <path d="M3 6v15h13" />
+      <path d="M9 8h7M9 12h7" />
+    </svg>
+    <span>Карти</span>
+  <% end %>
+
+  <%= link_to settings_path,
+      class: "mobile-bottom-nav__item #{'mobile-bottom-nav__item--active' if current_page?(settings_path)}",
+      aria: (current_page?(settings_path) ? { current: "page" } : {}) do %>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <circle cx="12" cy="12" r="3" />
+      <path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-1.7 2.9-.2-.1a1.7 1.7 0 0 0-1.8.2l-.1.1h-3.4l-.1-.2a1.7 1.7 0 0 0-1.6-1l-.2.1-2.9-1.7.1-.2a1.7 1.7 0 0 0-.2-1.8l-.1-.1v-3.4l.2-.1a1.7 1.7 0 0 0 1-1.6l-.1-.2 1.7-2.9.2.1a1.7 1.7 0 0 0 1.8-.2l.1-.1h3.4l.1.2a1.7 1.7 0 0 0 1.6 1l.2-.1 2.9 1.7-.1.2a1.7 1.7 0 0 0 .2 1.8l.1.1z" transform="translate(-1 -1) scale(1.08)" />
+    </svg>
+    <span>Налаштування</span>
+  <% end %>
+
+</nav>

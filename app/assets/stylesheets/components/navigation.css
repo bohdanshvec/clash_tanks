@@ -313,3 +313,113 @@
   color: #111811;
   background-color: #f1dba9;
 }
+
+
+/* =========================================================
+   Мобильная нижняя навигация
+   ========================================================= */
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+
+  /* Полностью убираем верхний Header */
+
+  .app-header {
+    display: none;
+  }
+
+  /* Нижняя панель */
+
+  .mobile-bottom-nav {
+    position: fixed;
+    z-index: 1000;
+
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    box-sizing: border-box;
+
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    align-items: center;
+
+    min-height: 68px;
+    padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
+
+    background-color: #202824;
+    border-top: 1px solid #59664d;
+
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Элемент навигации */
+
+  .mobile-bottom-nav__item {
+    min-width: 0;
+    min-height: 56px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 4px;
+    padding: 4px 1px;
+
+    color: #a7b2a8;
+    text-decoration: none;
+
+    border-radius: 7px;
+
+    transition:
+      color 0.2s ease,
+      background-color 0.2s ease;
+  }
+
+  .mobile-bottom-nav__item svg {
+    width: 23px;
+    height: 23px;
+
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+
+    flex-shrink: 0;
+  }
+
+  .mobile-bottom-nav__item span {
+    max-width: 100%;
+
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 1.2;
+
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  /* Активный раздел */
+
+  .mobile-bottom-nav__item--active {
+    color: #e0c68d;
+    background-color: #303a31;
+  }
+
+  /* Неактивные элементы при нажатии */
+
+  .mobile-bottom-nav__item:active {
+    background-color: #394638;
+  }
+
+  /* Свободное место для фиксированной панели */
+
+  .site-main:has(.mobile-bottom-nav) {
+    padding-bottom: calc(88px + env(safe-area-inset-bottom));
+  }
+}
