@@ -1,0 +1,99 @@
+
+/* =========================================================
+   Общая адаптивная сетка карточек и колод
+   Используется на страницах:
+   - /play
+   - /decks
+   - /cards
+   - редактор колоды
+
+   Портретная ориентация: 2 элемента в ряд.
+   Альбомная ориентация: 4 элемента в ряд.
+   ========================================================= */
+
+@media (max-width: 1024px) {
+
+  /* Портретная ориентация */
+
+  .cards-grid,
+  .cards-section__headquarters,
+  .decks-grid,
+  .play-decks,
+  .deck-editor__card-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px 12px;
+  }
+
+  /* Общие карточки колод */
+
+  .decks-grid > .deck-card,
+  .play-decks > .deck-card {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .deck-card__hover-area,
+  .deck-card__headquarters {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .deck-card__headquarters .catalog-card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    flex: 0 0 100%;
+  }
+
+  /* Карточки каталога */
+
+  .cards-grid > .catalog-card,
+  .cards-section__headquarters > .catalog-card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    flex: 0 0 100%;
+  }
+
+  /* Карточки редактора колоды */
+
+  .deck-editor__card-list > .deck-editor__card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    flex: 0 0 100%;
+  }
+
+  .deck-editor__card-list > .deck-editor__card .catalog-card {
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+    flex: 0 0 100%;
+  }
+}
+
+/* Альбомная ориентация */
+
+@media (max-width: 1024px) and (orientation: landscape) {
+
+  .cards-grid,
+  .cards-section__headquarters,
+  .decks-grid,
+  .play-decks,
+  .deck-editor__card-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* На сенсорных устройствах отключаем увеличение при наведении */
+
+@media (hover: none) and (pointer: coarse) {
+
+  .deck-card__hover-area:hover,
+  .catalog-card:hover {
+    transform: none;
+    filter: none;
+  }
+}
