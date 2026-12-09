@@ -1,98 +1,140 @@
 
 /* =========================================================
-   Общая адаптивная сетка карточек и колод
-   Используется на страницах:
-   - /play
-   - /decks
+   Единая адаптивная геометрия карточек и колод
+
+   Страницы:
    - /cards
+   - /decks
+   - /play
    - редактор колоды
 
-   Портретная ориентация: 2 элемента в ряд.
-   Альбомная ориентация: 4 элемента в ряд.
+   Мобильная портретная ориентация: 2 колонки.
+   Мобильная альбомная ориентация: 4 колонки.
+
+   Этот файл является единым источником адаптивной
+   геометрии перечисленных компонентов.
+   ========================================================= */
+
+
+/* =========================================================
+   МОБИЛЬНАЯ ВЕРТИКАЛЬНАЯ ОРИЕНТАЦИЯ
    ========================================================= */
 
 @media (max-width: 1024px) {
 
-  /* Портретная ориентация */
+  /* Сетки трёх основных страниц */
 
-  .cards-grid,
-  .cards-section__headquarters,
-  .decks-grid,
-  .play-decks,
+  .cards-page .cards-grid,
+  .cards-page .cards-section__headquarters,
+  .decks-page .decks-grid,
+  .play-decks-page .play-decks,
   .deck-editor__card-list {
+
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
+
     align-items: start;
     gap: 16px 12px;
   }
 
-  /* Общие карточки колод */
-
-  .decks-grid > .deck-card,
-  .play-decks > .deck-card {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .deck-card__hover-area,
-  .deck-card__headquarters {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .deck-card__headquarters .catalog-card {
-    width: 100%;
-    max-width: none;
-    min-width: 0;
-    flex: 0 0 100%;
-  }
 
   /* Карточки каталога */
 
-  .cards-grid > .catalog-card,
-  .cards-section__headquarters > .catalog-card {
+  .cards-page .cards-grid > .catalog-card,
+  .cards-page .cards-section__headquarters > .catalog-card {
+
     width: 100%;
     max-width: none;
     min-width: 0;
+
     flex: 0 0 100%;
   }
+
+
+  /* Карточки колод */
+
+  .decks-page .decks-grid > .deck-card,
+  .play-decks-page .play-decks > .deck-card {
+
+    width: 100%;
+    min-width: 0;
+  }
+
+
+  /* Области штабов */
+
+  .decks-page .deck-card__hover-area,
+  .play-decks-page .deck-card__hover-area,
+  .decks-page .deck-card__headquarters,
+  .play-decks-page .deck-card__headquarters {
+
+    width: 100%;
+    min-width: 0;
+  }
+
+
+  /* Карточки штабов внутри колод */
+
+  .decks-page .deck-card__headquarters .catalog-card,
+  .play-decks-page .deck-card__headquarters .catalog-card {
+
+    width: 100%;
+    max-width: none;
+    min-width: 0;
+
+    flex: 0 0 100%;
+  }
+
 
   /* Карточки редактора колоды */
 
   .deck-editor__card-list > .deck-editor__card {
+
     width: 100%;
     max-width: none;
     min-width: 0;
+
     flex: 0 0 100%;
   }
 
   .deck-editor__card-list > .deck-editor__card .catalog-card {
+
     width: 100%;
     max-width: none;
     min-width: 0;
+
     flex: 0 0 100%;
   }
 }
 
-/* Альбомная ориентация */
+
+/* =========================================================
+   МОБИЛЬНАЯ ГОРИЗОНТАЛЬНАЯ ОРИЕНТАЦИЯ
+   ========================================================= */
 
 @media (max-width: 1024px) and (orientation: landscape) {
 
-  .cards-grid,
-  .cards-section__headquarters,
-  .decks-grid,
-  .play-decks,
+  .cards-page .cards-grid,
+  .cards-page .cards-section__headquarters,
+  .decks-page .decks-grid,
+  .play-decks-page .play-decks,
   .deck-editor__card-list {
+
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }
 
-/* На сенсорных устройствах отключаем увеличение при наведении */
+
+/* =========================================================
+   СЕНСОРНЫЕ УСТРОЙСТВА
+   Отключаем увеличение при наведении.
+   ========================================================= */
 
 @media (hover: none) and (pointer: coarse) {
 
   .deck-card__hover-area:hover,
   .catalog-card:hover {
+
     transform: none;
     filter: none;
   }

@@ -831,14 +831,10 @@
    --------------------------------------------------------- */
 
 @media (max-width: 600px) {
+
   .cards-page {
     padding-right: 12px;
     padding-left: 12px;
-  }
-
-  .cards-grid,
-  .cards-section__headquarters {
-    gap: 12px;
   }
 
   .catalog-card {
