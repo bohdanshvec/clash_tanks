@@ -9,7 +9,7 @@ app:
   #   advanced - Hotwire Native navigator with native transitions
   name: Tank Strategist
   mode: normal
-  entry_path: /play
+  entry_path: /
 
   # First URL shown when the app launches.
   # Default: the first tab's path.
