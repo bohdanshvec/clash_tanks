@@ -263,3 +263,52 @@
     min-height: auto;
   }
 }
+
+
+/* =========================================================
+   Обліковий запис — тільки мобільна версія та Ruby Native
+   ========================================================= */
+
+/* На комп'ютері блок прихований */
+
+.home-hero__account {
+  display: none;
+}
+
+@media (max-width: 768px), (hover: none) and (pointer: coarse) {
+  .home-hero__account {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    flex-wrap: wrap;
+
+    gap: 16px;
+
+    margin-top: 22px;
+  }
+
+  /* Ім'я авторизованого гравця */
+
+  .home-hero__account-name {
+    display: inline-block;
+    max-width: 100%;
+
+    color: #e9d4a0;
+
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Кнопки входу та реєстрації */
+
+  .home-hero__account .home-hero__button {
+    width: 100%;
+  }
+}

@@ -1,3 +1,4 @@
+
 <% content_for :title, "Tank Strategist — Головна" %>
 
 <div class="home-page">
@@ -24,6 +25,23 @@
         <%= link_to "ПРАВИЛА ГРИ", rules_path,
                     class: "home-hero__button home-hero__button--secondary" %>
       </div>
+
+      <% if registered_player? %>
+        <div class="home-hero__account">
+          <span class="home-hero__account-name">
+            <%= current_player.display_name %>
+          </span>
+        </div>
+      <% else %>
+        <div class="home-hero__account">
+          <%= link_to "Увійти", login_path,
+                      class: "home-hero__button home-hero__button--primary" %>
+
+          <%= link_to "Зареєструватися", register_path,
+                      class: "home-hero__button home-hero__button--secondary" %>
+        </div>
+      <% end %>
+
     </div>
 
   </section>

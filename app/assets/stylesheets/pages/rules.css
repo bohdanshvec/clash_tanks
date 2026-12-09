@@ -1,3 +1,4 @@
+
 /* =========================================================
    Tank Strategist — страница правил
    Stage 24
@@ -41,7 +42,7 @@
 
 /* Оглавление */
 
-.site-main--rules > nav {
+.site-main--rules > nav:not(.mobile-bottom-nav) {
   max-width: 1500px;
   margin: 0 auto 32px;
   padding: 28px 32px;
@@ -52,13 +53,13 @@
   border-radius: 10px;
 }
 
-.site-main--rules > nav h2 {
+.site-main--rules > nav:not(.mobile-bottom-nav) h2 {
   margin-bottom: 20px;
 
   color: #e0c68d;
 }
 
-.site-main--rules > nav ol {
+.site-main--rules > nav:not(.mobile-bottom-nav) ol {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
 
@@ -68,12 +69,12 @@
   margin-bottom: 0;
 }
 
-.site-main--rules > nav a {
+.site-main--rules > nav:not(.mobile-bottom-nav) a {
   color: #d6dfb7;
   text-decoration: none;
 }
 
-.site-main--rules > nav a:hover {
+.site-main--rules > nav:not(.mobile-bottom-nav) a:hover {
   color: #ffffff;
   text-decoration: underline;
 }
@@ -181,12 +182,12 @@
     padding: 24px 12px 40px;
   }
 
-  .site-main--rules > nav,
+  .site-main--rules > nav:not(.mobile-bottom-nav),
   .site-main--rules > section {
     padding: 22px 18px;
   }
 
-  .site-main--rules > nav ol {
+  .site-main--rules > nav:not(.mobile-bottom-nav) ol {
     grid-template-columns: 1fr;
   }
 
