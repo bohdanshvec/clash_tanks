@@ -1,0 +1,138 @@
+
+<% content_for :head do %>
+  <%= stylesheet_link_tag "pages/settings",
+        "data-turbo-track": "reload" %>
+<% end %>
+
+<div class="settings-page">
+  <header class="settings-page__header page-title-panel">
+    <h1>Налаштування</h1>
+
+    <p>
+      Обліковий запис та налаштування Tank Strategist.
+    </p>
+  </header>
+
+  <div class="settings-sections">
+
+    <section class="settings-section">
+      <header class="settings-section__header">
+        <h2>Обліковий запис</h2>
+      </header>
+
+      <div class="settings-section__body">
+        <% if registered_player? %>
+          <div class="settings-account">
+            <span class="settings-account__label">
+              Авторизований гравець
+            </span>
+
+            <strong class="settings-account__name">
+              <%= current_player.display_name %>
+            </strong>
+
+            <span class="settings-account__email">
+              <%= current_player.email %>
+            </span>
+          </div>
+
+          <div class="settings-actions">
+            <%= button_to "Вийти з облікового запису",
+                  logout_path,
+                  method: :delete,
+                  class: "settings-button settings-button--secondary" %>
+          </div>
+
+        <% elsif guest_player? %>
+          <p class="settings-section__description">
+            Ви граєте як гість. Зареєструйтеся, щоб використовувати
+            обліковий запис.
+          </p>
+
+          <div class="settings-actions">
+            <%= link_to "Увійти",
+                  login_path,
+                  class: "settings-button settings-button--primary" %>
+
+            <%= link_to "Зареєструватися",
+                  register_path,
+                  class: "settings-button settings-button--secondary" %>
+          </div>
+
+        <% else %>
+          <p class="settings-section__description">
+            Ви ще не увійшли до облікового запису.
+          </p>
+
+          <div class="settings-actions">
+            <%= link_to "Увійти",
+                  login_path,
+                  class: "settings-button settings-button--primary" %>
+
+            <%= link_to "Зареєструватися",
+                  register_path,
+                  class: "settings-button settings-button--secondary" %>
+          </div>
+        <% end %>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <header class="settings-section__header">
+        <h2>Гра</h2>
+      </header>
+
+      <nav class="settings-links" aria-label="Налаштування гри">
+        <%= link_to rules_path, class: "settings-link" do %>
+          <span class="settings-link__content">
+            <strong>Правила гри</strong>
+            <small>Ознайомлення з правилами та механікою гри</small>
+          </span>
+
+          <span class="settings-link__arrow" aria-hidden="true">›</span>
+        <% end %>
+
+        <%= link_to statistics_path, class: "settings-link" do %>
+          <span class="settings-link__content">
+            <strong>Статистика</strong>
+            <small>Результати боїв та рейтинг гравців</small>
+          </span>
+
+          <span class="settings-link__arrow" aria-hidden="true">›</span>
+        <% end %>
+      </nav>
+    </section>
+
+    <section class="settings-section">
+      <header class="settings-section__header">
+        <h2>Мова</h2>
+      </header>
+
+      <div class="settings-section__body">
+        <div class="settings-placeholder">
+          <span class="settings-placeholder__value">
+            Українська
+          </span>
+
+          <span class="settings-placeholder__note">
+            Інші мови будуть доступні в майбутньому.
+          </span>
+        </div>
+      </div>
+    </section>
+
+    <section class="settings-section">
+      <header class="settings-section__header">
+        <h2>Про гру</h2>
+      </header>
+
+      <div class="settings-section__body">
+        <p class="settings-about">
+          <strong>Tank Strategist</strong> — тактична карткова стратегія
+          про танкові битви.
+        </p>
+      </div>
+    </section>
+
+  </div>
+</div>

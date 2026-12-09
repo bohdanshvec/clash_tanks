@@ -90,6 +90,9 @@ class PagesController < ApplicationController
 		@leaders = Player.statistics_leaders
 	end
 
+  def settings
+  end
+
   private
 
 	def ensure_guest_player!

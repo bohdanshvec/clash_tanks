@@ -10,6 +10,7 @@ Rails.application.routes.draw do
 	get "decks", to: "pages#decks", as: :decks
 	get "cards", to: "pages#cards", as: :cards
 	get "statistics", to: "pages#statistics", as: :statistics
+   get "settings", to: "pages#settings", as: :settings
 	
 	resources :decks, only: [:new, :create, :edit, :update, :destroy]
 		
