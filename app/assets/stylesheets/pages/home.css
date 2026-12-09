@@ -218,3 +218,48 @@
 .site-main:has(> .site-notice) .home-hero {
   min-height: calc(100vh - var(--ct-header-height, 76px) - 110px);
 }
+
+
+/* =========================================================
+   Мобильная главная страница
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .home-page,
+  .home-hero {
+    box-sizing: border-box;
+  }
+
+  /* Браузер: учитываем занимающую место нижнюю панель */
+  .site-main:has(.mobile-bottom-nav) .home-page {
+    min-height: calc(
+      100dvh -
+      var(--ct-mobile-nav-height, 52px) -
+      env(safe-area-inset-bottom)
+    );
+  }
+
+  .site-main:has(.mobile-bottom-nav) .home-hero {
+    min-height: inherit;
+    padding: 24px 16px;
+  }
+
+  /* Ruby Native: браузерной панели в разметке нет */
+  .site-main:not(:has(.mobile-bottom-nav)) .home-page,
+  .site-main:not(:has(.mobile-bottom-nav)) .home-hero {
+    min-height: 100dvh;
+  }
+
+  .site-main:not(:has(.mobile-bottom-nav)) .home-hero {
+    padding: 24px 16px;
+  }
+
+  /* Если на странице отображается уведомление */
+  .site-main:has(> .site-notice) .home-page {
+    min-height: auto;
+  }
+
+  .site-main:has(> .site-notice) .home-hero {
+    min-height: auto;
+  }
+}

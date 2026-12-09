@@ -27,3 +27,23 @@ body {
   background-size: cover;
   background-attachment: fixed;
 }
+
+
+/* =========================================================
+   Мобильная высота страницы и безопасные области
+   ========================================================= */
+
+@media (max-width: 1024px) {
+  .site-main {
+    box-sizing: border-box;
+    min-height: 100dvh;
+  }
+
+  /* Браузерная навигация занимает фиксированное место снизу */
+  .site-main:has(.mobile-bottom-nav) {
+    padding-bottom: calc(
+      var(--ct-mobile-nav-height, 52px) +
+      env(safe-area-inset-bottom)
+    );
+  }
+}

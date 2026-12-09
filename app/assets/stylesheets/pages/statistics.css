@@ -369,7 +369,7 @@ tr.statistics-table__row--current:hover {
 }
 
 /* ---------------------------------------------------------
-   Мобильные устройства
+   Мобильная статистика
    --------------------------------------------------------- */
 
 @media (max-width: 576px) {
@@ -407,13 +407,113 @@ tr.statistics-table__row--current:hover {
     font-size: 1.65rem;
   }
 
+  /* Таблица превращается в список карточек */
+
+  .statistics-table-wrapper {
+    overflow: visible;
+    background: transparent;
+    border: none;
+    border-radius: 0;
+  }
+
   .statistics-page .statistics-table {
+    display: block;
+    width: 100%;
+    min-width: 0;
     font-size: 0.85rem;
   }
 
-  .statistics-page .statistics-table th,
-  .statistics-page .statistics-table td {
-    padding: 12px 10px;
+  .statistics-page .statistics-table thead {
+    display: none;
+  }
+
+  .statistics-page .statistics-table tbody {
+    display: grid;
+    gap: 10px;
+  }
+
+  .statistics-page .statistics-table tbody tr {
+    display: grid;
+    grid-template-columns: 40px minmax(0, 1fr);
+    align-items: center;
+
+    padding: 12px;
+
+    background: #303a31;
+    border: 1px solid #59664d;
+    border-radius: 9px;
+  }
+
+  .statistics-page .statistics-table tbody td {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    min-width: 0;
+    padding: 9px 2px;
+
+    text-align: right;
+    border-bottom: 1px solid #4b584a;
+  }
+
+  /* Место и имя игрока */
+
+  .statistics-page .statistics-table td:nth-child(1) {
+    grid-column: 1;
+    grid-row: 1;
+
+    justify-content: flex-start;
+    border-bottom: 1px solid #4b584a;
+  }
+
+  .statistics-page .statistics-table td:nth-child(2) {
+    grid-column: 2;
+    grid-row: 1;
+
+    justify-content: flex-start;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+
+  .statistics-page .statistics-table
+  .statistics-table__player {
+    text-align: left;
+  }
+
+  /* Показатели игрока */
+
+  .statistics-page .statistics-table td:nth-child(n + 3) {
+    grid-column: 1 / -1;
+  }
+
+  .statistics-page .statistics-table td:nth-child(3)::before {
+    content: "Проведено боїв";
+  }
+
+  .statistics-page .statistics-table td:nth-child(4)::before {
+    content: "Перемог";
+  }
+
+  .statistics-page .statistics-table td:nth-child(5)::before {
+    content: "Поразок";
+  }
+
+  .statistics-page .statistics-table td:nth-child(6)::before {
+    content: "Відсоток перемог";
+  }
+
+  .statistics-page .statistics-table td:nth-child(n + 3)::before {
+    color: #a7b2a8;
+    font-size: 0.82rem;
+    text-align: left;
+  }
+
+  .statistics-page .statistics-table tbody td:last-child {
+    border-bottom: none;
+  }
+
+  .statistics-page .statistics-table tbody tr:hover {
+    background: #394638;
   }
 }
 
