@@ -301,14 +301,14 @@ html.mobile-game-fullscreen body.game-page .game .game-top {
 }
 
 html.mobile-game-fullscreen body.game-page .game .game-bottom {
-  margin-top: 4px;
+  margin-top: 0px;
   gap: 0;
 }
 
-/* Верхний отступ 24px оставлен под приподнятую выбранную карту. */
+/* Верхний отступ 15px оставлен под приподнятую выбранную карту. */
 
 html.mobile-game-fullscreen body.game-page .game .hand {
-  padding: 24px 20px 4px;
+  padding: 15px 20px 4px;
 }
 
 /* ---------------------------------------------------------
@@ -570,4 +570,19 @@ html.native-game-mode body.game-page
   transform-origin: center bottom;
 
   transition: transform 0.15s ease;
+}
+
+/* =========================================================
+   Mobile Browser + Ruby Native — расстояние между полем
+   боя и рукой игрока
+   ========================================================= */
+
+html.native-game-mode body.game-page .game .game-bottom {
+  margin-top: 0;
+  gap: 0;
+}
+
+html.native-game-mode body.game-page .game .hand {
+  padding-top: 15px;
+  padding-bottom: 4px;
 }
