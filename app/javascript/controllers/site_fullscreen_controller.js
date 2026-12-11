@@ -155,10 +155,27 @@ export default class extends Controller {
     const nativeModeActive =
       this.element.classList.contains("native-game-mode")
 
+    // Автоматически включаем CSS-режим на мобильном браузере.
+    // Нативная версия продолжает использовать свой контроллер.
+    if (nativeModeActive) {
+      this.mobileModeActive = false
+    } else {
+      this.mobileModeActive =
+        Boolean(game) && this.isMobileDevice()
+    }
+
+    const fullscreenActive =
+      Boolean(game) && (this.mobileModeActive || nativeModeActive)
+
     this.element.classList.toggle(
       "mobile-game-fullscreen",
-      (this.mobileModeActive || nativeModeActive) && Boolean(game)
+      fullscreenActive
     )
+
+    // При уходе со страницы игры очищаем масштаб.
+    if (!game) {
+      this.clearMobileLayout()
+    }
 
     this.observeGameContent()
     this.scheduleLayout()

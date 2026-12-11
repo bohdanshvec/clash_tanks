@@ -162,6 +162,22 @@ html.native-game-mode body.game-page
 }
 
 /* =========================================================
+   Mobile Browser — скрытие браузерной шапки и кнопки
+   в автоматическом игровом режиме
+   ========================================================= */
+
+html.mobile-game-fullscreen body.game-page > .app-header {
+  display: none;
+}
+
+/* Кнопка полноэкранного режима внутри игрового поля */
+
+html.mobile-game-fullscreen body.game-page
+.game .game-top > .app-header__fullscreen {
+  display: none;
+}
+
+/* =========================================================
    Mobile Fullscreen — масштабирование всей игровой композиции
    Класс mobile-game-fullscreen ставится на <html> скриптом
    site_fullscreen_controller.js только на странице с игрой.
