@@ -138,15 +138,12 @@
    --------------------------------------------------------- */
 
 @media (hover: none) {
-  .hand .catalog-card:hover {
-    z-index: auto;
-    transform: none;
-    filter: none;
-  }
-
   .hand .catalog-card.catalog-card--hand.game-object--selected {
-    z-index: 100;
-    transform: translateY(-18px);
+    position: relative;
+    z-index: 200;
+
+    transform: translateY(-18px) scale(1.35);
+    transform-origin: center bottom;
 
     transition: transform 0.15s ease;
   }
