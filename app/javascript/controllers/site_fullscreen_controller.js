@@ -1,3 +1,4 @@
+
 import { Controller } from "@hotwired/stimulus"
 
 export default class extends Controller {
@@ -10,8 +11,6 @@ export default class extends Controller {
 
     this.mobileModeActive =
       this.element.classList.contains("mobile-game-fullscreen")
-
-    this.lastFullscreenState = Boolean(document.fullscreenElement)
 
     this.layoutFrame = null
     this.gameObserver = null
@@ -55,7 +54,7 @@ export default class extends Controller {
   }
 
   // --------------------------------------------------
-  // Кнопка «На весь екран»
+  // Кнопка полноэкранного режима
   // --------------------------------------------------
 
   async toggle() {
@@ -93,8 +92,6 @@ export default class extends Controller {
       return
     }
 
-    // Сначала включаем CSS-режим (работает и там, где нет Fullscreen API,
-    // например на iPhone), затем пробуем настоящий полноэкранный режим.
     this.mobileModeActive = true
     this.syncGameState()
     this.updateButton()
@@ -116,23 +113,39 @@ export default class extends Controller {
       console.info("Native fullscreen unavailable; using mobile layout.")
       return
     }
-
-    await this.lockLandscape()
   }
 
-  async lockLandscape() {
-    try {
-      await screen.orientation?.lock?.("landscape")
-    } catch (error) {
-      // Блокировка ориентации поддерживается не везде — это нормально.
+  // --------------------------------------------------
+  // Вход в fullscreen из мобильной браузерной версии
+  // --------------------------------------------------
+
+  async enterBrowserFullscreen(event) {
+    event.stopPropagation()
+
+    if (!this.isMobileDevice()) return
+    if (this.element.classList.contains("native-game-mode")) return
+    if (!this.element.querySelector(".game")) return
+
+    // Вход разрешён только в горизонтальном положении.
+    if (!window.matchMedia("(orientation: landscape)").matches) return
+
+    if (document.fullscreenElement) return
+
+    const root = document.documentElement
+
+    if (typeof root.requestFullscreen !== "function") {
+      console.info("Browser fullscreen API is unavailable.")
+      return
     }
-  }
 
-  unlockOrientation() {
     try {
-      screen.orientation?.unlock?.()
+      await root.requestFullscreen({
+        navigationUI: "hide"
+      })
+
+      this.relayoutSoon()
     } catch (error) {
-      // Игнорируем.
+      console.info("Browser fullscreen unavailable:", error)
     }
   }
 
@@ -147,10 +160,9 @@ export default class extends Controller {
   // Состояние страницы с игрой
   // --------------------------------------------------
 
-  // Класс на <html> нужен только пока на странице есть игра.
-  // Так на других страницах сайта прокрутка не блокируется.
   syncGameState() {
     const game = this.element.querySelector(".game")
+    const wasMobileGame = this.mobileModeActive
 
     const nativeModeActive =
       this.element.classList.contains("native-game-mode")
@@ -172,9 +184,20 @@ export default class extends Controller {
       fullscreenActive
     )
 
-    // При уходе со страницы игры очищаем масштаб.
+    // При уходе со страницы мобильной игры
+    // возвращаем обычный режим браузера.
     if (!game) {
       this.clearMobileLayout()
+
+      if (
+        wasMobileGame &&
+        !nativeModeActive &&
+        document.fullscreenElement
+      ) {
+        document.exitFullscreen().catch((error) => {
+          console.info("Browser fullscreen exit error:", error)
+        })
+      }
     }
 
     this.observeGameContent()
@@ -207,14 +230,8 @@ export default class extends Controller {
   }
 
   handleFullscreenChange() {
-    const active = Boolean(document.fullscreenElement)
-
-    if (this.lastFullscreenState && !active && this.mobileModeActive) {
-      this.deactivateMobileMode()
-    }
-
-    this.lastFullscreenState = active
-
+    // Не выключаем мобильную CSS-компоновку:
+    // после выхода из fullscreen кнопка должна появиться снова.
     this.updateButton()
     this.relayoutSoon()
   }
@@ -232,8 +249,7 @@ export default class extends Controller {
     })
   }
 
-  // Размеры окна на Android меняются с задержкой (скрытие адресной строки,
-  // анимация входа в fullscreen), поэтому пересчитываем несколько раз.
+  // Размеры окна на Android меняются с задержкой.
   relayoutSoon() {
     this.scheduleLayout()
 
@@ -277,15 +293,12 @@ export default class extends Controller {
     }
 
     // Единый коэффициент для всей игровой композиции.
-    // Округляем вниз, чтобы не получить лишний пиксель за краем экрана.
     const scale = Math.min(
       availableWidth / contentWidth,
       availableHeight / contentHeight,
       1
     )
 
-    // Переменная хранится на <html>, чтобы переживать замену .game
-    // при обновлениях через Turbo Stream.
     this.element.style.setProperty(
       "--game-scale",
       String(Math.floor(scale * 1000) / 1000)
@@ -296,7 +309,6 @@ export default class extends Controller {
     this.mobileModeActive = false
     this.element.classList.remove("mobile-game-fullscreen")
 
-    this.unlockOrientation()
     this.clearMobileLayout()
   }
 
@@ -305,7 +317,7 @@ export default class extends Controller {
   }
 
   // --------------------------------------------------
-  // Кнопка
+  // Синхронизация обычной кнопки
   // --------------------------------------------------
 
   updateButton() {

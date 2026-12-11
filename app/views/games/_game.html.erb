@@ -1022,4 +1022,17 @@
 
   </div>
 
+  <% unless native_app? %>
+    <%# Мобильный браузер: предложение перейти в fullscreen после поворота телефона. %>
+    <div class="mobile-fullscreen-prompt">
+      <button
+        type="button"
+        class="mobile-fullscreen-prompt__button"
+        data-action="click->site-fullscreen#enterBrowserFullscreen"
+      >
+        На весь екран
+      </button>
+    </div>
+  <% end %>
+
 </div>
