@@ -451,6 +451,13 @@
   filter: blur(5px);
 }
 
+/* Уменьшенный эффект для мобильных версий */
+
+html.mobile-game-fullscreen .game-move-direction-arrow__glow {
+  stroke-width: 9;
+  filter: blur(2.5px);
+}
+
 /* Основная стрелка */
 
 .game-move-direction-arrow__line {
@@ -465,6 +472,15 @@
     drop-shadow(0 0 3px #ffffff)
     drop-shadow(0 0 7px #42ff52)
     drop-shadow(0 0 13px rgba(50, 255, 70, 0.9));
+}
+
+html.mobile-game-fullscreen .game-move-direction-arrow__line {
+  stroke-width: 3.5;
+
+  filter:
+    drop-shadow(0 0 1.5px #ffffff)
+    drop-shadow(0 0 3.5px #42ff52)
+    drop-shadow(0 0 6.5px rgba(50, 255, 70, 0.9));
 }
 
 /* =========================================================
