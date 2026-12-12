@@ -28,15 +28,6 @@
   color: var(--text-heading);
 }
 
-/* Сетка колод */
-
-.play-decks {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 30px 24px;
-}
-
 /* Адаптивность */
 
 @media (max-width: 600px) {
