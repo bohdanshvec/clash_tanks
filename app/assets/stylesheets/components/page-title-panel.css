@@ -1,0 +1,53 @@
+/* =========================================================
+   ОБЩАЯ ПАНЕЛЬ ЗАГОЛОВКА СТРАНИЦЫ
+
+   Используется на страницах:
+   - /cards
+   - /decks
+   - /play
+   - /statistics
+   ========================================================= */
+
+.page-title-panel {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1500px;
+
+  margin: 0 auto 28px;
+  padding: 20px 28px;
+
+  background-color: var(--text-panel-background);
+  border: 1px solid var(--text-panel-border);
+  border-radius: 10px;
+
+  color: var(--text-primary);
+}
+
+/* Заголовок */
+
+.page-title-panel h1 {
+  margin-top: 0;
+  margin-bottom: 16px;
+
+  color: var(--text-heading);
+}
+
+/* Поясняющий текст */
+
+.page-title-panel p {
+  margin-top: 0;
+  margin-bottom: 0;
+
+  color: var(--text-primary);
+  line-height: 1.8;
+}
+
+/* Мобильные устройства */
+
+@media (max-width: 768px) {
+
+  .page-title-panel {
+    margin-bottom: 20px;
+    padding: 16px 20px;
+  }
+}
