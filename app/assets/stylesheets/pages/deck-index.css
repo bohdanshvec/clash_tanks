@@ -114,110 +114,6 @@
   gap: 30px 24px;
 }
 
-/* =========================================================
-   Карточки колод
-   ========================================================= */
-
-/* Общая карточка колоды */
-
-.deck-card {
-  position: relative;
-  z-index: 1;
-
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 10px;
-
-  width: 255px;
-  box-sizing: border-box;
-
-  margin: 0;
-  padding: 0;
-
-  border: 0;
-  border-radius: 0;
-
-  background: transparent;
-  box-shadow: none;
-}
-
-/* Изображение штаба */
-
-.deck-card__headquarters {
-  width: 255px;
-  flex: 0 0 auto;
-}
-
-/* =========================================================
-   Название, количество карт и вес поверх изображения Штаба
-   ========================================================= */
-
-.decks-page .deck-card__headquarters {
-  position: relative;
-}
-
-.decks-page .deck-card__overlay {
-  position: absolute;
-  z-index: 5;
-
-  top: 16%;
-  left: 9%;
-  right: 7%;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-
-  color: #e0c68d;
-  text-align: center;
-
-  text-shadow:
-    1px 1px 2px #000,
-    -1px -1px 2px #000,
-    0 0 5px rgba(0, 0, 0, 0.9);
-
-  pointer-events: none;
-}
-
-.decks-page .deck-card__overlay h2 {
-  width: 100%;
-  margin: 0;
-
-  color: #e0c68d;
-
-  font-size: clamp(15px, 1.3vw, 19px);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: 0.3px;
-}
-
-.decks-page .deck-card__overlay p {
-  margin: 0;
-
-  color: #e0c68d;
-
-  font-size: clamp(12px, 1.15vw, 16px);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.decks-page .deck-card__overlay strong {
-  font-weight: 900;
-}
-
-/* Красный вес неполной колоды */
-
-.decks-page .deck-card__weight--incomplete {
-  color: var(--text-error) !important;
-}
-
-.deck-card__headquarters .catalog-card {
-  width: 255px;
-  flex: 0 0 255px;
-}
-
 /* Информационная панель */
 
 .deck-card__info {
@@ -278,12 +174,6 @@
   font-weight: 800;
 }
 
-/* Неполная колода */
-
-.deck-card__count--incomplete {
-  color: var(--text-error) !important;
-}
-
 /* =========================================================
    Мобильная адаптация страницы колод
    Геометрия сетки находится в responsive-card-grid.css.
@@ -305,65 +195,4 @@
     padding: 12px 18px;
     font-size: 15px;
   }
-}
-
-/* На сенсорных экранах не увеличиваем колоды при касании */
-
-@media (hover: none) and (pointer: coarse) {
-  .deck-card__hover-area:hover {
-    transform: none;
-    filter: none;
-  }
-}
-
-/* =========================================================
-   Единое увеличение штаба, информации и кнопок колоды
-   ========================================================= */
-
-/* Карточка колоды располагается поверх соседних при наведении */
-
-.deck-card:hover {
-  z-index: 100;
-}
-
-/* Общий блок: штаб + информация + кнопки */
-
-.deck-card__hover-area {
-  display: flex;
-  flex-direction: column;
-  align-items: stretch;
-  gap: 10px;
-
-  width: 100%;
-
-  position: relative;
-  transform-origin: center top;
-
-  transition:
-    transform 0.25s ease,
-    filter 0.2s ease;
-}
-
-/* Увеличиваем весь блок, а не только изображение штаба */
-
-.deck-card__hover-area:hover {
-  transform: scale(1.18);
-  filter: brightness(1.04);
-}
-
-/* Нижний ряд увеличивается вверх, сохраняя нижнюю границу */
-
-.deck-card--last-row .deck-card__hover-area {
-  transform-origin: center bottom;
-}
-
-/* Отключаем самостоятельное увеличение изображения штаба.
-   Теперь оно увеличивается вместе с общей карточкой. */
-
-.deck-card__hover-area .catalog-card:hover {
-  z-index: 1;
-
-  transform: none;
-
-  filter: brightness(1.08);
 }

@@ -1,15 +1,171 @@
 
-/* ---------------------------------------------------------
-   Stage 17.1.1 — колоды
-   --------------------------------------------------------- */
+/* =========================================================
+   КОМПОНЕНТ КАРТОЧКИ КОЛОДЫ
+   Используется на страницах /decks и /play.
+   ========================================================= */
+
 
 /* =========================================================
-   Кнопки действий на карточке колоды
+   ОСНОВНАЯ СТРУКТУРА КАРТОЧКИ
    ========================================================= */
 
 .deck-card {
-  color: #202820;
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+
+  width: 255px;
+  box-sizing: border-box;
+
+  margin: 0;
+  padding: 0;
+
+  border: 0;
+  border-radius: 0;
+
+  background: transparent;
+  box-shadow: none;
 }
+
+
+/* =========================================================
+   ИЗОБРАЖЕНИЕ ШТАБА
+   ========================================================= */
+
+.deck-card__headquarters {
+  width: 255px;
+  flex: 0 0 auto;
+}
+
+.deck-card__headquarters .catalog-card {
+  width: 255px;
+  flex: 0 0 255px;
+}
+
+
+/* =========================================================
+   ИНФОРМАЦИЯ ПОВЕРХ ИЗОБРАЖЕНИЯ ШТАБА
+   ========================================================= */
+
+.deck-card__headquarters {
+  position: relative;
+}
+
+.deck-card__overlay {
+  position: absolute;
+  z-index: 5;
+
+  top: 16%;
+  left: 9%;
+  right: 7%;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+
+  color: #e0c68d;
+  text-align: center;
+
+  text-shadow:
+    1px 1px 2px #000,
+    -1px -1px 2px #000,
+    0 0 5px rgba(0, 0, 0, 0.9);
+
+  pointer-events: none;
+}
+
+.deck-card__overlay h2 {
+  width: 100%;
+  margin: 0;
+
+  color: #e0c68d;
+
+  font-size: clamp(15px, 1.3vw, 19px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: 0.3px;
+}
+
+.deck-card__overlay p {
+  margin: 0;
+
+  color: #e0c68d;
+
+  font-size: clamp(12px, 1.15vw, 16px);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.deck-card__overlay strong {
+  font-weight: 900;
+}
+
+
+/* =========================================================
+   СОСТОЯНИЯ КОЛОДЫ
+   ========================================================= */
+
+.deck-card__count--incomplete,
+.deck-card__weight--incomplete {
+  color: var(--text-error) !important;
+}
+
+
+/* =========================================================
+   УВЕЛИЧЕНИЕ КАРТОЧКИ ПРИ НАВЕДЕНИИ
+   ========================================================= */
+
+.deck-card:hover {
+  z-index: 100;
+}
+
+.deck-card__hover-area {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+
+  width: 100%;
+
+  transform-origin: center top;
+
+  transition:
+    transform 0.25s ease,
+    filter 0.2s ease;
+}
+
+.deck-card__hover-area:hover {
+  transform: scale(1.18);
+  filter: brightness(1.04);
+}
+
+/* Последний ряд увеличивается вверх */
+
+.deck-card--last-row .deck-card__hover-area {
+  transform-origin: center bottom;
+}
+
+/* Штаб увеличивается вместе со всей карточкой */
+
+.deck-card__hover-area .catalog-card:hover {
+  z-index: 1;
+
+  transform: none;
+
+  filter: brightness(1.08);
+}
+
+
+/* =========================================================
+   КНОПКИ ДЕЙСТВИЙ НА КАРТОЧКЕ КОЛОДЫ
+   ========================================================= */
 
 .deck-card__actions {
   display: grid;
