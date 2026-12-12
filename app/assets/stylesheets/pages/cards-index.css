@@ -34,10 +34,23 @@
   margin-bottom: 45px;
 }
 
-.cards-section h2 {
-  margin: 0 0 20px;
-  padding-bottom: 8px;
-  border-bottom: 2px solid #ccc;
+/* ---------------------------------------------------------
+   ЗАГОЛОВКИ СЕКЦИЙ КАТАЛОГА
+   --------------------------------------------------------- */
+
+.cards-page > .cards-section > h2 {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1500px;
+
+  margin: 28px auto 20px;
+  padding: 18px 24px;
+
+  background-color: var(--text-panel-background);
+  border: 1px solid var(--text-panel-border);
+  border-radius: 10px;
+
+  color: var(--text-heading);
 }
 
 /* ---------------------------------------------------------
