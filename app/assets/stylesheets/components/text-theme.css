@@ -24,26 +24,6 @@
 }
 
 /* ---------------------------------------------------------
-   Единый отступ основной области от шапки сайта
-   --------------------------------------------------------- */
-
-.site-main:has(.cards-page),
-.site-main:has(.decks-page),
-.site-main:has(.play-decks-page),
-.site-main:has(.statistics-page),
-.site-main:has(.settings-page) {
-  padding-top: 40px;
-}
-
-.cards-page,
-.decks-page,
-.play-decks-page,
-.statistics-page,
-.settings-page {
-  margin-top: 0;
-}
-
-/* ---------------------------------------------------------
    Ссылки вне карточек
    --------------------------------------------------------- */
 
@@ -59,18 +39,4 @@
 .play-decks-page a:hover,
 .statistics-page a:hover {
   color: #ffffff;
-}
-
-/* ---------------------------------------------------------
-   Мобильные отступы основной области
-   --------------------------------------------------------- */
-
-@media (max-width: 768px) {
-  .site-main:has(.cards-page),
-  .site-main:has(.decks-page),
-  .site-main:has(.play-decks-page),
-  .site-main:has(.statistics-page),
-  .site-main:has(.settings-page) {
-    padding-top: 24px;
-  }
 }

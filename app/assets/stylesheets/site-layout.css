@@ -1,0 +1,35 @@
+/* =========================================================
+   Tank Strategist — общая компоновка страниц
+   ========================================================= */
+
+/* Единый отступ основной области от шапки сайта */
+
+.site-main:has(.cards-page),
+.site-main:has(.decks-page),
+.site-main:has(.play-decks-page),
+.site-main:has(.statistics-page),
+.site-main:has(.settings-page) {
+  padding-top: 40px;
+}
+
+/* Убираем индивидуальный верхний отступ контейнеров страниц */
+
+.cards-page,
+.decks-page,
+.play-decks-page,
+.statistics-page,
+.settings-page {
+  margin-top: 0;
+}
+
+/* Мобильные отступы */
+
+@media (max-width: 768px) {
+  .site-main:has(.cards-page),
+  .site-main:has(.decks-page),
+  .site-main:has(.play-decks-page),
+  .site-main:has(.statistics-page),
+  .site-main:has(.settings-page) {
+    padding-top: 24px;
+  }
+}
