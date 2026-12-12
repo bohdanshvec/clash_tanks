@@ -28,7 +28,7 @@
   .cards-page .cards-section__headquarters,
   .decks-page .decks-grid,
   .play-decks-page .play-decks,
-  .deck-editor__card-list {
+  .deck-editor .deck-editor__card-list {
 
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -118,7 +118,7 @@
   .cards-page .cards-section__headquarters,
   .decks-page .decks-grid,
   .play-decks-page .play-decks,
-  .deck-editor__card-list {
+  .deck-editor .deck-editor__card-list {
 
     grid-template-columns: repeat(4, minmax(0, 1fr));
   }
