@@ -7,10 +7,6 @@
    Основная область
    --------------------------------------------------------- */
 
-.site-main:has(.settings-page) {
-  padding-top: 40px;
-}
-
 .settings-page {
   box-sizing: border-box;
 
@@ -331,10 +327,6 @@
    --------------------------------------------------------- */
 
 @media (max-width: 768px) {
-  .site-main:has(.settings-page) {
-    padding-top: 24px;
-  }
-
   .settings-page {
     padding: 0 14px 32px;
   }
