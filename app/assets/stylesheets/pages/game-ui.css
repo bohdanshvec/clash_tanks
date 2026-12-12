@@ -266,7 +266,8 @@ body.game-page .game {
   width: 100%;
   min-width: 0;
 
-  margin: 0;
+  flex: 0 0 auto;
+  margin: 0 0 clamp(3px, 0.5vw, 7px);
 
   color: #e0c68d;
 
@@ -286,12 +287,12 @@ body.game-page .game {
   align-items: center;
   justify-content: center;
 
-  flex: 0 1 auto;
+  flex: 0 0 auto;
   min-height: 0;
 
   gap: clamp(2px, 0.5vw, 7px);
 
-  margin: 0;
+  margin: 0 0 clamp(3px, 0.5vw, 7px);
   text-align: center;
 }
 
@@ -344,18 +345,6 @@ body.game-page .game {
   font-size: 16px;
   font-weight: 700;
   line-height: 1.2;
-}
-
-/* Информация игрока располагается с постоянными промежутками. */
-
-.game-board__player-name {
-  flex: 0 0 auto;
-  margin-bottom: clamp(3px, 0.5vw, 7px);
-}
-
-.game-board__info-item {
-  flex: 0 0 auto;
-  margin-bottom: clamp(3px, 0.5vw, 7px);
 }
 
 /* =========================================================
