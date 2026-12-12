@@ -1,0 +1,22 @@
+/* =========================================================
+   ОБЩЕЕ УВЕДОМЛЕНИЕ САЙТА
+   ========================================================= */
+
+.site-notice {
+  box-sizing: border-box;
+
+  width: calc(100% - 40px);
+  max-width: 900px;
+
+  margin: 0 auto 20px;
+  padding: 14px 20px;
+
+  color: #d6f0cb;
+  background: #304832;
+
+  border: 1px solid #779a69;
+  border-radius: 8px;
+
+  text-align: center;
+  font-weight: 600;
+}
