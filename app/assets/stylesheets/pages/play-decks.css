@@ -1,6 +1,6 @@
 
 /* =========================================================
-   Stage 18 — страница выбора колоды для боя
+   Страница выбора колоды для боя
    ========================================================= */
 
 /* Основная область */
@@ -12,64 +12,6 @@
   margin-left: auto;
   margin-right: auto;
   padding: 0 20px 20px;
-}
-
-/* =========================================================
-   Название и вес колоды поверх изображения Штаба
-   ========================================================= */
-
-.play-decks-page .deck-card__headquarters {
-  position: relative;
-}
-
-.play-decks-page .deck-card__overlay {
-  position: absolute;
-  z-index: 5;
-
-  top: 16%;
-  left: 9%;
-  right: 7%;
-
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 4px;
-
-  color: #e0c68d;
-  text-align: center;
-
-  text-shadow:
-    1px 1px 2px #000,
-    -1px -1px 2px #000,
-    0 0 5px rgba(0, 0, 0, 0.9);
-
-  pointer-events: none;
-}
-
-.play-decks-page .deck-card__overlay h2 {
-  width: 100%;
-  margin: 0;
-
-  color: #e0c68d;
-
-  font-size: clamp(15px, 1.3vw, 19px);
-  font-weight: 800;
-  line-height: 1.2;
-  letter-spacing: 0.3px;
-}
-
-.play-decks-page .deck-card__overlay p {
-  margin: 0;
-
-  color: #e0c68d;
-
-  font-size: clamp(12px, 1.15vw, 16px);
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.play-decks-page .deck-card__overlay strong {
-  font-weight: 900;
 }
 
 /* Пояснение о боях с AI под списком колод */
