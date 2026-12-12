@@ -211,8 +211,11 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_select "h1", "Налаштування"
     assert_select "a[href='#{login_path}']", text: "Увійти"
     assert_select "a[href='#{register_path}']", text: "Зареєструватися"
-    assert_select "a[href='#{rules_path}']", text: "Правила гри"
-    assert_select "a[href='#{statistics_path}']", text: "Статистика"
+    assert_select ".settings-links a[href='#{rules_path}'] strong",
+                  text: "Правила гри"
+
+    assert_select ".settings-links a[href='#{statistics_path}'] strong",
+                  text: "Статистика"
   end
 
   test "registered player sees account information and logout action in settings" do
@@ -231,9 +234,9 @@ class PagesControllerTest < ActionDispatch::IntegrationTest
     assert_response :success
 
     assert_select "strong", text: "Settings Player"
-    assert_select "p", text: player.email
+    assert_select ".settings-account__email", text: player.email
     assert_select "form[action='#{logout_path}']"
-    assert_select "a[href='#{rules_path}']", text: "Правила гри"
+    assert_select "a[href='#{rules_path}']", text: "Правила"
     assert_select "a[href='#{statistics_path}']", text: "Статистика"
   end
 end
