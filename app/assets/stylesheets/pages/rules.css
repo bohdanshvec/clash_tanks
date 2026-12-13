@@ -1,7 +1,6 @@
 
 /* =========================================================
-   Tank Strategist — страница правил
-   Stage 24
+   Страница правил
    ========================================================= */
 
 /* Отдельный фон страницы правил */
@@ -173,6 +172,56 @@
 
 .site-main--rules section[id] {
   scroll-margin-top: 24px;
+}
+
+/* =========================================================
+   Кнопка возврата к началу правил
+   Только браузерная компьютерная версия
+   ========================================================= */
+
+.rules-back-to-top {
+  display: none;
+}
+
+@media (min-width: 1025px) {
+  .rules-back-to-top {
+    position: fixed;
+    z-index: 1100;
+
+    right: 28px;
+    bottom: 28px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 20px;
+
+    color: #192119;
+    background-color: #b4a16a;
+
+    border: 1px solid #d1bd83;
+    border-radius: 7px;
+
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+
+    transition:
+      background-color 0.2s ease,
+      box-shadow 0.2s ease;
+  }
+
+  .rules-back-to-top:hover,
+  .rules-back-to-top:focus-visible {
+    color: #111811;
+    background-color: #d1bd83;
+
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.45);
+  }
 }
 
 /* Адаптация для мобильных экранов */
