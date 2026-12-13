@@ -1,6 +1,7 @@
 
 <%
   display_context = local_assigns.fetch(:display, "deck")
+  defer_images = local_assigns.fetch(:defer_images, false)
   hand_context = display_context == "hand"
 
   hand_player_id = local_assigns[:player_id]
@@ -73,15 +74,21 @@
 
   <div class="catalog-card__image">
 
-    <%= image_tag image_path,
+    <%= tag.img(
+      src: (asset_path(image_path) unless defer_images),
       class: "catalog-card__illustration",
       alt: card.name,
-      draggable: false %>
+      draggable: false,
+      data: (defer_images ? { src: asset_path(image_path) } : {})
+    ) %>
 
-    <%= image_tag border_path,
+    <%= tag.img(
+      src: (asset_path(border_path) unless defer_images),
       class: "catalog-card__frame",
       alt: "",
-      draggable: false %>
+      draggable: false,
+      data: (defer_images ? { src: asset_path(border_path) } : {})
+    ) %>
 
     <% unless is_headquarters %>
 
@@ -97,10 +104,13 @@
     <% if has_ability %>
 
       <% if ability_icon %>
-        <%= image_tag ability_icon,
+        <%= tag.img(
+          src: (asset_path(ability_icon) unless defer_images),
           class: "catalog-card__shield",
           alt: "",
-          draggable: false %>
+          draggable: false,
+          data: (defer_images ? { src: asset_path(ability_icon) } : {})
+        ) %>
       <% end %>
 
     <% end %>
@@ -135,10 +145,13 @@
 
       <div class="catalog-card__price">
 
-        <%= image_tag "icons/fuel_canister.webp",
+        <%= tag.img(
+          src: (asset_path("icons/fuel_canister.webp") unless defer_images),
           class: "catalog-card__price-icon",
           alt: "",
-          draggable: false %>
+          draggable: false,
+          data: (defer_images ? { src: asset_path("icons/fuel_canister.webp") } : {})
+        ) %>
 
         <span><%= card.price %></span>
 

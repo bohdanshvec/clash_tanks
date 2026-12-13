@@ -45,9 +45,20 @@ export default class extends Controller {
       (section) => section.dataset.nationId === nationId
     )
 
+    if (section) {
+      this.loadSectionImages(section)
+    }
+
     this.nationTarget.textContent =
       section?.querySelector("h2")?.textContent.trim() ||
       "не выбрана"
+  }
+
+  loadSectionImages(section) {
+    section.querySelectorAll("img[data-src]").forEach((image) => {
+      image.src = image.dataset.src
+      delete image.dataset.src
+    })
   }
 
   updateCardStates() {
