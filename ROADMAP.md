@@ -29,7 +29,7 @@ Stage 25 — первоначальная разработка, интеграц
 Последний полный запуск набора тестов:
 
 ```text
-671 runs, 2677 assertions, 0 failures, 0 errors, 0 skips
+689 runs, 2721 assertions, 0 failures, 0 errors, 0 skips
 ```
 
 ---
@@ -753,4 +753,4 @@ Decision Provider → Action → GameActionRunner → GameEngine → GameState
 **Последний зафиксированный полный результат тестирования:**
 
 ```text
-671 runs, 2677 assertions, 0 failures, 0 errors, 0 skips
+689 runs, 2721 assertions, 0 failures, 0 errors, 0 skips

@@ -11,6 +11,17 @@
     <span>Головна</span>
   <% end %>
 
+  <%= link_to cards_path,
+      class: "mobile-bottom-nav__item #{'mobile-bottom-nav__item--active' if request.path.start_with?('/cards')}",
+      aria: (request.path.start_with?('/cards') ? { current: "page" } : {}) do %>
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <rect x="6" y="3" width="13" height="18" rx="1.5" />
+      <path d="M3 6v15h13" />
+      <path d="M9 8h7M9 12h7" />
+    </svg>
+    <span>Карти</span>
+  <% end %>
+
   <%= link_to play_path,
       class: "mobile-bottom-nav__item #{'mobile-bottom-nav__item--active' if current_page?(play_path)}",
       aria: (current_page?(play_path) ? { current: "page" } : {}) do %>
@@ -29,17 +40,6 @@
       <path d="M11 8h6M11 11h6" />
     </svg>
     <span>Колоди</span>
-  <% end %>
-
-  <%= link_to cards_path,
-      class: "mobile-bottom-nav__item #{'mobile-bottom-nav__item--active' if request.path.start_with?('/cards')}",
-      aria: (request.path.start_with?('/cards') ? { current: "page" } : {}) do %>
-    <svg viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="6" y="3" width="13" height="18" rx="1.5" />
-      <path d="M3 6v15h13" />
-      <path d="M9 8h7M9 12h7" />
-    </svg>
-    <span>Карти</span>
   <% end %>
 
   <%= link_to settings_path,

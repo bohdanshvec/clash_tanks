@@ -42,11 +42,7 @@ GitHub используется ассистентом исключительн�
 
 
 ```text
-671 runs
-2677 assertions
-0 failures
-0 errors
-0 skips
+689 runs, 2721 assertions, 0 failures, 0 errors, 0 skips
 ```
 
 Все указанные проверки завершились успешно.
@@ -129,11 +125,7 @@ GameActionRunner
 После первоначальной интеграции и разделения `ApplicationHelper` полный набор тестов завершился результатом:
 
 ```text
-685 runs
-2693 assertions
-0 failures
-0 errors
-0 skips
+689 runs, 2721 assertions, 0 failures, 0 errors, 0 skips
 ```
 
 ### Документация
@@ -1268,4 +1260,4 @@ ACTION_DELAY_SECONDS = 2.5
 **Последний подтверждённый полный результат тестирования:**
 
 ```text
-671 runs, 2677 assertions, 0 failures, 0 errors, 0 skips
+689 runs, 2721 assertions, 0 failures, 0 errors, 0 skips
