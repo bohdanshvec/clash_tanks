@@ -154,8 +154,16 @@ export default class extends Controller {
     const dialog = deckCard?.querySelector(".deck-card__preview-dialog")
 
     if (dialog && !dialog.open) {
+      this.loadDialogImages(dialog)
       dialog.showModal()
     }
+  }
+
+  loadDialogImages(dialog) {
+    dialog.querySelectorAll("img[data-src]").forEach(image => {
+      image.src = image.dataset.src
+      image.removeAttribute("data-src")
+    })
   }
 
   close(event) {

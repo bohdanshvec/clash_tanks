@@ -34,10 +34,11 @@
 
     <%# Includes all stylesheet files in app/assets/stylesheets %>
     <%= stylesheet_link_tag "vendor/bootstrap.min",
-                            "data-turbo-track": "reload" %>
-
+                            "data-turbo-track": "reload",
+                            preload_links_header: false %>
     <%= stylesheet_link_tag :app,
-                            "data-turbo-track": "reload" %>
+                            "data-turbo-track": "reload",
+                            preload_links_header: false %>
 
     <%= stylesheet_link_tag :ruby_native %>
 
