@@ -1,9 +1,11 @@
 
 <div
   class="game-screen"
-  data-controller="ai-turn<%= ' native-game-mode' if native_app? %>"
+  data-controller="ai-turn image-preloader<%= ' native-game-mode' if native_app? %>"
   data-ai-turn-url-value="<%= run_ai_turn_path(@game) %>"
   data-ai-turn-enabled-value="<%= @game.mode == "ai" %>"
+  data-image-preloader-own-urls-value="<%= @image_preload_assets.fetch(:own).to_json %>"
+  data-image-preloader-opponent-urls-value="<%= @image_preload_assets.fetch(:opponent).to_json %>"
 >
   <%= turbo_stream_from [@game, @current_player_id] %>
 

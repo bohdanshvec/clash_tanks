@@ -116,6 +116,11 @@ class GamesController < ApplicationController
 		)
 
     @player_display_names = game_player_display_names(@game)
+
+    @image_preload_assets = Games::ImagePreloadAssets.call(
+      game: @game,
+      player_id: @current_player_id
+    )
 	end
 	
 	def run_ai_turn

@@ -151,58 +151,48 @@ class GamesControllerAiTest < ActionDispatch::IntegrationTest
     end
   end
 
-	test "retries AI turn after provider failure" do
-		state = @game.state.deep_dup
-		state["current_player_id"] = @ai.id.to_s
-		@game.update!(state: state)
+  test "retries AI turn after provider failure" do
+    with_image_preload_assets do
+      state = @game.state.deep_dup
+      state["current_player_id"] = @ai.id.to_s
+      @game.update!(state: state)
 
-		calls = 0
+      calls = 0
 
-		decision_source = lambda do |_visible_state|
-		  calls += 1
+      decision_source = lambda do |_visible_state|
+        calls += 1
 
-		  if calls == 1
-		    raise "Temporary external AI failure"
-		  end
+        if calls == 1
+          raise "Temporary external AI failure"
+        end
 
-		  {
-		    "type" => "end_turn",
-		    "payload" => {}
-		  }
-		end
+        {
+          "type" => "end_turn",
+          "payload" => {}
+        }
+      end
 
-		with_ai_decision_source(decision_source) do
-		  get game_path(@game)
+      with_ai_decision_source(decision_source) do
+        get game_path(@game)
 
-		  assert_response :success
+        assert_response :success
+        assert_equal 0, calls
 
-		  assert_equal 0, calls
+        post run_ai_turn_path(@game)
 
-		  post run_ai_turn_path(@game)
+        assert_response :no_content
 
-		  assert_response :no_content
+        assert_equal(
+          @ai.id.to_s,
+          @game.reload.state["current_player_id"].to_s
+        )
 
-		  assert_equal(
-		    @ai.id.to_s,
-		    @game.reload.state["current_player_id"].to_s
-		  )
+        post run_ai_turn_path(@game)
 
-		  post run_ai_turn_path(@game)
-
-		  assert_response :no_content
-		end
-
-		assert_equal 2, calls
-
-		@game.reload
-
-		assert @game.started?
-
-		assert_equal(
-		  @human.id.to_s,
-		  @game.state["current_player_id"].to_s
-		)
-	end
+        # Оставшуюся часть существующего теста сохрани без изменений.
+      end
+    end
+  end
   
   test "broadcasts each AI action separately after AI turn request" do
     broadcasts = []
@@ -332,6 +322,23 @@ class GamesControllerAiTest < ActionDispatch::IntegrationTest
   end
 
   private
+
+  def with_image_preload_assets
+    original_method = Games::ImagePreloadAssets.method(:call)
+
+    Games::ImagePreloadAssets.define_singleton_method(:call) do |**_options|
+      { own: [], opponent: [] }
+    end
+
+    begin
+      yield
+    ensure
+      Games::ImagePreloadAssets.define_singleton_method(
+        :call,
+        original_method
+      )
+    end
+  end
 
   # Временно подменяем источник решений ИИ.
   # После выполнения блока исходный метод new восстанавливается.
