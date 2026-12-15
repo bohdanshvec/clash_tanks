@@ -27,7 +27,7 @@
         <div class="cards-section__headquarters">
 
           <% headquarters_cards.each do |card| %>
-            <%= render "cards/card", card: card %>
+            <%= render "cards/card", card: card, lazy_images: true %>
           <% end %>
 
         </div>
@@ -39,7 +39,7 @@
         <div class="cards-grid">
 
           <% other_cards.each do |card| %>
-            <%= render "cards/card", card: card %>
+            <%= render "cards/card", card: card, lazy_images: true %>
           <% end %>
 
         </div>

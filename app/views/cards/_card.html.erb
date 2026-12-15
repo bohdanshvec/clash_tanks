@@ -2,6 +2,7 @@
 <%
   display_context = local_assigns.fetch(:display, "deck")
   defer_images = local_assigns.fetch(:defer_images, false)
+  lazy_images = local_assigns.fetch(:lazy_images, false)
   hand_context = display_context == "hand"
 
   hand_player_id = local_assigns[:player_id]
@@ -79,6 +80,8 @@
       class: "catalog-card__illustration",
       alt: card.name,
       draggable: false,
+      loading: ("lazy" if lazy_images),
+      decoding: ("async" if lazy_images),
       data: (defer_images ? { src: asset_path(image_path) } : {})
     ) %>
 
@@ -87,6 +90,8 @@
       class: "catalog-card__frame",
       alt: "",
       draggable: false,
+      loading: ("lazy" if lazy_images),
+      decoding: ("async" if lazy_images),
       data: (defer_images ? { src: asset_path(border_path) } : {})
     ) %>
 
@@ -109,6 +114,8 @@
           class: "catalog-card__shield",
           alt: "",
           draggable: false,
+          loading: ("lazy" if lazy_images),
+          decoding: ("async" if lazy_images),
           data: (defer_images ? { src: asset_path(ability_icon) } : {})
         ) %>
       <% end %>
@@ -150,6 +157,8 @@
           class: "catalog-card__price-icon",
           alt: "",
           draggable: false,
+          loading: ("lazy" if lazy_images),
+          decoding: ("async" if lazy_images),
           data: (defer_images ? { src: asset_path("icons/fuel_canister.webp") } : {})
         ) %>
 
