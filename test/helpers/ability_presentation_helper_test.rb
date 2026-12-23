@@ -53,7 +53,7 @@ class AbilityPresentationHelperTest < ActiveSupport::TestCase
 
   test "returns headquarters defender icon paths" do
     assert_equal(
-      "icons/shield.webp",
+      "icons/brick_wall.webp",
       ability_icon_path(
         code: "headquarters_defender",
         display: "card"
@@ -61,7 +61,7 @@ class AbilityPresentationHelperTest < ActiveSupport::TestCase
     )
 
     assert_equal(
-      "icons/shield_in_circle.webp",
+      "icons/brick_wall_in_circle.webp",
       ability_icon_path(
         code: "headquarters_defender",
         display: "field"
