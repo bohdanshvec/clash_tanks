@@ -2,8 +2,8 @@
 module AbilityPresentationHelper
   ABILITY_ICON_PATHS = {
     "headquarters_defender" => {
-      "card" => "icons/shield.webp",
-      "field" => "icons/shield_in_circle.webp"
+      "card" => "icons/brick_wall.webp",
+      "field" => "icons/brick_wall_in_circle.webp"
     },
     "technique_defender" => {
       "card" => "icons/three_shields.webp",
